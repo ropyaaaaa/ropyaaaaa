@@ -4,19 +4,31 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="روپیا فیکس | خدمات تخصصی تعمیرات موبایل، میکروسولدری برد، تعویض نمایشگر اورجینال و عیب‌یابی سخت‌افزار با استاندارد آزمایشگاهی.">
-    <meta name="keywords" content="Mobile Repair, Microsoldering, RopyaFix, تعمیرات موبایل شاهین شهر, میکروسولدری, تعویض ال سی دی, روپیا فیکس">
+    <meta name="keywords" content="Mobile Repair, Microsoldering, RopyaFix, Ropya, تعمیرات موبایل شاهین شهر, میکروسولدری, تعویض ال سی دی, روپیا فیکس">
     <meta name="theme-color" content="#09090B">
+
+    <!-- Favicon (Auto-clipped to circle on load) & Mobile App Icon -->
+    <link id="favicon" rel="icon" type="image/png" href="./images/logo.png">
+    <link rel="apple-touch-icon" href="./images/logo.png">
+
+    <!-- Social Share Preview (Telegram / WhatsApp) -->
+    <meta property="og:title" content="روپیا فیکس | تعمیرات تخصصی موبایل">
+    <meta property="og:description" content="آزمایشگاه تخصصی سخت‌افزار، میکروسولدری و تعویض قطعات اورجینال موبایل">
+    <meta property="og:image" content="https://ropyaaaaa.github.io/ropyaaaaa/images/logo.png">
+    <meta property="og:type" content="website">
+
     <title data-i18n="page_title">روپیا فیکس | تعمیرات تخصصی موبایل</title>
 
     <!-- Fonts: Vazirmatn (Persian) + Cormorant Garamond & Inter (Luxury Editorial English) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@200;300;400;500;600&family=Vazirmatn:wght@200;300;400;500;700;800&display=swap" rel="stylesheet">
-<!-- Client-side QR Code Generator -->
-<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Client-side QR Code Generator -->
+    <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+
     <script>
         tailwind.config = {
             theme: {
@@ -67,14 +79,12 @@
             -moz-osx-font-smoothing: grayscale;
         }
 
-        /* Subtle Ambient Luxury Lighting + Studio Vignette */
         .ambient-bg {
             background-image:
                 radial-gradient(circle at 18% 12%, rgba(229, 152, 123, 0.08) 0%, transparent 45%),
                 radial-gradient(circle at 85% 75%, rgba(229, 152, 123, 0.05) 0%, transparent 45%);
         }
 
-        /* Subtle Film Grain Texture for Matte Depth */
         .grain-overlay {
             position: fixed;
             inset: 0;
@@ -84,15 +94,25 @@
             background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
         }
 
-        /* Header Scroll Blur */
+        /* Seamless Dark Logo Integration */
+        .logo-blend {
+            mix-blend-mode: lighten;
+            filter: contrast(1.06);
+        }
+
+        .logo-emblem-crop {
+            object-fit: cover;
+            object-position: 50% 34%;
+            transform: scale(1.62);
+        }
+
         .nav-scrolled {
-            background: rgba(9, 9, 11, 0.82);
+            background: rgba(9, 9, 11, 0.84);
             backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
             border-bottom: 1px solid rgba(255, 255, 255, 0.07);
         }
 
-        /* Luxury Hairline Surface */
         .luxe-card {
             background: linear-gradient(180deg, rgba(22, 22, 26, 0.85) 0%, rgba(12, 12, 15, 0.92) 100%);
             border: 1px solid rgba(255, 255, 255, 0.07);
@@ -110,9 +130,7 @@
             pointer-events: none;
         }
 
-        .luxe-card:hover::before {
-            opacity: 1;
-        }
+        .luxe-card:hover::before { opacity: 1; }
 
         .luxe-card:hover {
             border-color: rgba(229, 152, 123, 0.35);
@@ -120,7 +138,6 @@
             box-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.8);
         }
 
-        /* Minimalist Bottom-Border Inputs (Inspired by Reference) */
         .luxe-input {
             width: 100%;
             background: transparent;
@@ -132,16 +149,9 @@
             transition: border-color 0.35s var(--ease-apple);
         }
 
-        .luxe-input::placeholder {
-            color: rgba(161, 161, 170, 0.55);
-        }
+        .luxe-input::placeholder { color: rgba(161, 161, 170, 0.55); }
+        .luxe-input:focus { outline: none; border-bottom-color: var(--copper); }
 
-        .luxe-input:focus {
-            outline: none;
-            border-bottom-color: var(--copper);
-        }
-
-        /* Signature Buttons */
         .btn-copper {
             background-color: var(--copper);
             color: #09090B;
@@ -156,9 +166,7 @@
             box-shadow: 0 10px 30px -10px rgba(229, 152, 123, 0.5);
         }
 
-        .btn-copper:active {
-            transform: scale(0.985);
-        }
+        .btn-copper:active { transform: scale(0.985); }
 
         .btn-outline-copper {
             border: 1px solid rgba(229, 152, 123, 0.45);
@@ -174,7 +182,6 @@
             color: var(--copper);
         }
 
-        /* Apple-style Scroll Reveal Animations */
         .reveal {
             opacity: 0;
             transform: translateY(28px);
@@ -182,52 +189,25 @@
             will-change: opacity, transform;
         }
 
-        .reveal.is-visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
+        .reveal.is-visible { opacity: 1; transform: translateY(0); }
         .reveal-delay-1 { transition-delay: 100ms; }
         .reveal-delay-2 { transition-delay: 200ms; }
         .reveal-delay-3 { transition-delay: 300ms; }
         .reveal-delay-4 { transition-delay: 400ms; }
 
-        /* Hero Landing Choreography */
         @keyframes heroFadeUp {
-            from {
-                opacity: 0;
-                transform: translateY(26px);
-                filter: blur(4px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-                filter: blur(0);
-            }
+            from { opacity: 0; transform: translateY(26px); filter: blur(4px); }
+            to { opacity: 1; transform: translateY(0); filter: blur(0); }
         }
 
         @keyframes heroImageReveal {
-            from {
-                opacity: 0;
-                transform: scale(1.04);
-            }
-            to {
-                opacity: 1;
-                transform: scale(1);
-            }
+            from { opacity: 0; transform: scale(1.04); }
+            to { opacity: 1; transform: scale(1); }
         }
 
-        .hero-animate {
-            opacity: 0;
-            animation: heroFadeUp 1s var(--ease-apple) forwards;
-        }
+        .hero-animate { opacity: 0; animation: heroFadeUp 1s var(--ease-apple) forwards; }
+        .hero-img-animate { opacity: 0; animation: heroImageReveal 1.25s var(--ease-apple) 0.2s forwards; }
 
-        .hero-img-animate {
-            opacity: 0;
-            animation: heroImageReveal 1.25s var(--ease-apple) 0.2s forwards;
-        }
-
-        /* Monochrome-to-Rich Image Hover */
         .mono-img {
             filter: grayscale(85%) contrast(1.08) brightness(0.85);
             transition: filter 0.7s var(--ease-apple), transform 0.8s var(--ease-apple);
@@ -238,7 +218,6 @@
             transform: scale(1.05);
         }
 
-        /* Mobile Menu Smooth Transition */
         #mobile-menu {
             max-height: 0;
             overflow: hidden;
@@ -246,12 +225,8 @@
             transition: max-height 0.45s var(--ease-apple), opacity 0.35s ease;
         }
 
-        #mobile-menu.open {
-            max-height: 460px;
-            opacity: 1;
-        }
+        #mobile-menu.open { max-height: 460px; opacity: 1; }
 
-        /* Custom Scrollbar */
         ::-webkit-scrollbar { width: 6px; }
         ::-webkit-scrollbar-track { background: #09090B; }
         ::-webkit-scrollbar-thumb { background: #27272A; }
@@ -279,7 +254,7 @@
     <!-- 1. Header / Navigation -->
     <header id="navbar" class="fixed w-full top-0 z-50 transition-all duration-500">
         <div class="max-w-7xl mx-auto px-5 sm:px-8 py-5 flex justify-between items-center">
-            <!-- Brand Wordmark (Haute Style Contrast) -->
+            <!-- Minimalist Brand Wordmark -->
             <a href="#hero" class="flex items-center gap-3 group">
                 <span class="w-8 h-8 border border-copper/50 flex items-center justify-center text-copper group-hover:border-copper group-hover:bg-copper/10 transition-all duration-300">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
@@ -303,7 +278,6 @@
 
                 <div class="h-4 w-px bg-white/10 mx-1"></div>
 
-                <!-- Language Switcher -->
                 <button onclick="toggleLanguage()" class="btn-outline-copper px-4 py-1.5 text-xs uppercase tracking-widest flex items-center gap-2 rounded-[2px]">
                     <span id="lang-btn-text">EN</span>
                 </button>
@@ -333,7 +307,7 @@
                 <a href="#services" onclick="closeMobileMenu()" class="hover:text-copper transition-colors py-1 border-b border-white/5" data-i18n="nav_services">خدمات</a>
                 <a href="#products" onclick="closeMobileMenu()" class="hover:text-copper transition-colors py-1 border-b border-white/5" data-i18n="nav_products">محصولات</a>
                 <a href="#portfolio" onclick="closeMobileMenu()" class="hover:text-copper transition-colors py-1 border-b border-white/5" data-i18n="nav_portfolio">نمونه‌کارها</a>
-                <a href="#contact" onclick="closeMobileMenu()" class="btn-copper text-center py-3 mt-2 rounded-[2px] text-xs uppercase tracking-widest" data-i18n="hero_btn_book">درخواست تعمیر</a>
+                <a href="#contact" onclick="closeMobileMenu()" class="btn-copper text-center py-3 mt-2 rounded-[2px] text-xs uppercase tracking-widest" data-i18n="hero_btn_book">ثبت درخواست تعمیر</a>
             </nav>
         </div>
     </header>
@@ -361,13 +335,11 @@
                             عیب‌یابی اصولی، ترمیم بردهای پیچیده و تعویض قطعات اورجینال انواع گوشی‌های پرچم‌دار؛ سریع، شفاف و همراه با ضمانت کتبی عملکرد.
                         </p>
 
-                        <!-- CTA Actions -->
                         <div class="hero-animate flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-4 pt-2" style="animation-delay: 0.35s;">
                             <a href="#contact" class="btn-copper px-8 py-4 text-sm rounded-[2px] text-center" data-i18n="hero_btn_book">ثبت درخواست تعمیر</a>
                             <a href="#portfolio" class="btn-outline-copper px-8 py-4 text-sm rounded-[2px] text-center" data-i18n="hero_btn_work">مشاهده نمونه‌کارها</a>
                         </div>
 
-                        <!-- Minimal Metrics Bar -->
                         <div class="hero-animate grid grid-cols-3 gap-6 pt-8 mt-4 border-t border-white/10 max-w-lg mx-auto lg:mx-0" style="animation-delay: 0.45s;">
                             <div>
                                 <div class="text-2xl sm:text-3xl font-semibold text-white">100%</div>
@@ -384,21 +356,15 @@
                         </div>
                     </div>
 
-                    <!-- Visual Column (Monochrome Framed Portrait) -->
+                    <!-- Visual Column (Previous Micro-Soldering Lab Image - Clean without Logo Overlay) -->
                     <div class="lg:col-span-5 relative max-w-md mx-auto lg:max-w-none w-full">
                         <div class="hero-img-animate relative p-3 border border-white/10 bg-obsidian-800/40">
-                            <!-- Corner Luxury Accents -->
                             <span class="absolute -top-px -start-px w-6 h-6 border-t border-s border-copper"></span>
                             <span class="absolute -bottom-px -end-px w-6 h-6 border-b border-e border-copper"></span>
 
                             <div class="relative overflow-hidden aspect-[4/5] bg-obsidian-900 group">
-                                <!--
-                                    نکته مهم: عکس خود را در پوشه images داخل رپازیتوری با نام hero.jpg قرار دهید.
-                                    تا زمان آپلود، تصویر جایگزین تیره و هماهنگ نمایش داده می‌شود.
-                                -->
                                 <img
-                                    src="./images/hero.jpg"
-                                    onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=900&q=80';"
+                                    src="https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=900&q=80"
                                     alt="RopyaFix Mobile Repair Lab"
                                     class="w-full h-full object-cover mono-img"
                                 >
@@ -420,7 +386,6 @@
             </div>
         </section>
 
-        <!-- Hairline Divider -->
         <div class="max-w-7xl mx-auto px-5 sm:px-8"><div class="h-px bg-gradient-to-r from-transparent via-white/10 to-transparent"></div></div>
 
         <!-- 3. Skills Section -->
@@ -437,7 +402,6 @@
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                    <!-- Skill 1 -->
                     <div class="luxe-card spotlight-card p-8 sm:p-10 rounded-[2px] reveal reveal-delay-1">
                         <div class="flex justify-between items-start mb-8">
                             <div class="w-12 h-12 border border-copper/30 flex items-center justify-center text-copper">
@@ -449,7 +413,6 @@
                         <p class="text-zinc-400 text-sm font-light leading-relaxed" data-i18n="skill_1_desc">تعمیرات دقیق روی برد، تعویض آی‌سی‌ها و ترمیم مسیرهای قطع‌شده زیر میکروسکوپ با تجهیزات استاندارد.</p>
                     </div>
 
-                    <!-- Skill 2 -->
                     <div class="luxe-card spotlight-card p-8 sm:p-10 rounded-[2px] reveal reveal-delay-2">
                         <div class="flex justify-between items-start mb-8">
                             <div class="w-12 h-12 border border-copper/30 flex items-center justify-center text-copper">
@@ -461,7 +424,6 @@
                         <p class="text-zinc-400 text-sm font-light leading-relaxed" data-i18n="skill_2_desc">تشخیص سریع و بدون خطای مشکلات پیچیده شامل مدارهای تغذیه، شارژ، آنتن‌دهی و پردازنده اصلی.</p>
                     </div>
 
-                    <!-- Skill 3 -->
                     <div class="luxe-card spotlight-card p-8 sm:p-10 rounded-[2px] reveal reveal-delay-3">
                         <div class="flex justify-between items-start mb-8">
                             <div class="w-12 h-12 border border-copper/30 flex items-center justify-center text-copper">
@@ -488,7 +450,6 @@
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                    <!-- Service 1 -->
                     <article class="luxe-card group overflow-hidden rounded-[2px] reveal reveal-delay-1">
                         <div class="h-48 overflow-hidden bg-obsidian-900 relative">
                             <img src="https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?auto=format&fit=crop&w=600&q=80" alt="Screen Replacement" class="w-full h-full object-cover mono-img">
@@ -500,7 +461,6 @@
                         </div>
                     </article>
 
-                    <!-- Service 2 -->
                     <article class="luxe-card group overflow-hidden rounded-[2px] reveal reveal-delay-2">
                         <div class="h-48 overflow-hidden bg-obsidian-900 relative">
                             <img src="https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?auto=format&fit=crop&w=600&q=80" alt="Battery Replacement" class="w-full h-full object-cover mono-img">
@@ -512,7 +472,6 @@
                         </div>
                     </article>
 
-                    <!-- Service 3 -->
                     <article class="luxe-card group overflow-hidden rounded-[2px] reveal reveal-delay-3">
                         <div class="h-48 overflow-hidden bg-obsidian-900 relative">
                             <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=80" alt="Water Damage Repair" class="w-full h-full object-cover mono-img">
@@ -524,7 +483,6 @@
                         </div>
                     </article>
 
-                    <!-- Service 4 -->
                     <article class="luxe-card group overflow-hidden rounded-[2px] reveal reveal-delay-4">
                         <div class="h-48 overflow-hidden bg-obsidian-900 relative">
                             <img src="https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?auto=format&fit=crop&w=600&q=80" alt="Logic Board Repair" class="w-full h-full object-cover mono-img">
@@ -549,7 +507,6 @@
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                    <!-- Product 1 -->
                     <div class="luxe-card group p-6 rounded-[2px] flex flex-col reveal reveal-delay-1">
                         <div class="overflow-hidden aspect-[4/3] mb-6 bg-obsidian-900">
                             <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=600&q=80" alt="Refurbished Phones" class="w-full h-full object-cover mono-img">
@@ -562,7 +519,6 @@
                         </a>
                     </div>
 
-                    <!-- Product 2 -->
                     <div class="luxe-card group p-6 rounded-[2px] flex flex-col reveal reveal-delay-2">
                         <div class="overflow-hidden aspect-[4/3] mb-6 bg-obsidian-900">
                             <img src="https://images.unsplash.com/photo-1583863788434-e58a36330cf0?auto=format&fit=crop&w=600&q=80" alt="Original Chargers" class="w-full h-full object-cover mono-img">
@@ -575,7 +531,6 @@
                         </a>
                     </div>
 
-                    <!-- Product 3 -->
                     <div class="luxe-card group p-6 rounded-[2px] flex flex-col reveal reveal-delay-3">
                         <div class="overflow-hidden aspect-[4/3] mb-6 bg-obsidian-900">
                             <img src="https://images.unsplash.com/photo-1601784551446-20c9e07cdbdb?auto=format&fit=crop&w=600&q=80" alt="Screen Protectors" class="w-full h-full object-cover mono-img">
@@ -603,10 +558,9 @@
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                    <!-- Case 1 -->
                     <div class="group relative overflow-hidden aspect-[4/3] border border-white/10 bg-obsidian-900 reveal reveal-delay-1">
                         <img src="https://images.unsplash.com/photo-1555664424-778a1e5e1b48?auto=format&fit=crop&w=700&q=80" alt="Board Trace Restoration" class="w-full h-full object-cover mono-img">
-                        <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950 via-obsidian-950/50 to-transparent opacity-90 transition-opacity duration-500"></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950 via-obsidian-950/50 to-transparent opacity-90"></div>
                         <div class="absolute inset-x-0 bottom-0 p-6 transform translate-y-1 group-hover:translate-y-0 transition-transform duration-500">
                             <span class="text-[11px] font-mono text-copper uppercase tracking-widest">CASE 01</span>
                             <h3 class="text-xl font-semibold text-white mt-1" data-i18n="port_item1_title">ترمیم متالیزه برد</h3>
@@ -614,10 +568,9 @@
                         </div>
                     </div>
 
-                    <!-- Case 2 -->
                     <div class="group relative overflow-hidden aspect-[4/3] border border-white/10 bg-obsidian-900 reveal reveal-delay-2">
                         <img src="https://images.unsplash.com/photo-1605236453806-6ff36851218e?auto=format&fit=crop&w=700&q=80" alt="Technical Glass Swap" class="w-full h-full object-cover mono-img">
-                        <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950 via-obsidian-950/50 to-transparent opacity-90 transition-opacity duration-500"></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950 via-obsidian-950/50 to-transparent opacity-90"></div>
                         <div class="absolute inset-x-0 bottom-0 p-6 transform translate-y-1 group-hover:translate-y-0 transition-transform duration-500">
                             <span class="text-[11px] font-mono text-copper uppercase tracking-widest">CASE 02</span>
                             <h3 class="text-xl font-semibold text-white mt-1" data-i18n="port_item2_title">تعویض گلس فنی</h3>
@@ -625,10 +578,9 @@
                         </div>
                     </div>
 
-                    <!-- Case 3 -->
                     <div class="group relative overflow-hidden aspect-[4/3] border border-white/10 bg-obsidian-900 reveal reveal-delay-3">
                         <img src="https://images.unsplash.com/photo-1588508065123-287b28e013da?auto=format&fit=crop&w=700&q=80" alt="Water Damage Revival" class="w-full h-full object-cover mono-img">
-                        <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950 via-obsidian-950/50 to-transparent opacity-90 transition-opacity duration-500"></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950 via-obsidian-950/50 to-transparent opacity-90"></div>
                         <div class="absolute inset-x-0 bottom-0 p-6 transform translate-y-1 group-hover:translate-y-0 transition-transform duration-500">
                             <span class="text-[11px] font-mono text-copper uppercase tracking-widest">CASE 03</span>
                             <h3 class="text-xl font-semibold text-white mt-1" data-i18n="port_item3_title">احیای گوشی آب‌خورده</h3>
@@ -639,7 +591,7 @@
             </div>
         </section>
 
-        <!-- 7. Contact Section (Directly Inspired by Reference Minimalist Form Screens) -->
+        <!-- 7. Contact Section -->
         <section id="contact" class="py-20 lg:py-32 relative">
             <div class="max-w-6xl mx-auto px-5 sm:px-8">
                 <div class="luxe-card p-8 sm:p-12 lg:p-16 rounded-[2px] reveal">
@@ -654,7 +606,6 @@
                             </div>
 
                             <div class="space-y-6 pt-4 border-t border-white/10">
-                                <!-- Address -->
                                 <div class="flex items-start gap-4">
                                     <div class="w-10 h-10 shrink-0 border border-white/10 flex items-center justify-center text-copper">
                                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
@@ -665,7 +616,6 @@
                                     </div>
                                 </div>
 
-                                <!-- Phone -->
                                 <div class="flex items-start gap-4">
                                     <div class="w-10 h-10 shrink-0 border border-white/10 flex items-center justify-center text-copper">
                                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
@@ -676,7 +626,6 @@
                                     </div>
                                 </div>
 
-                                <!-- Email -->
                                 <div class="flex items-start gap-4">
                                     <div class="w-10 h-10 shrink-0 border border-white/10 flex items-center justify-center text-copper">
                                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
@@ -689,75 +638,73 @@
                             </div>
                         </div>
 
-                        <!-- Right / Minimalist Luxury Form -->
+                        <!-- Right / SMS Form -->
                         <div class="lg:col-span-7">
-                          <form id="repair-form" onsubmit="handleFormSubmit(event)" novalidate class="space-y-7">
-                            <div>
-                                <label for="input-name" class="block text-xs uppercase tracking-widest text-zinc-400 mb-1" data-i18n="form_name">نام و نام خانوادگی</label>
-                                <input id="input-name" type="text" name="name" required autocomplete="name" class="luxe-input" data-i18n-placeholder="form_name_ph" placeholder="مثال: علی حسینی">
-                                <p id="err-name" class="hidden text-xs text-rose-400 mt-2 font-light"></p>
-                            </div>
-
-                            <div>
-                                <div class="flex justify-between items-center mb-1">
-                                    <label for="input-phone" class="block text-xs uppercase tracking-widest text-zinc-400" data-i18n="form_phone">شماره تماس (۱۱ رقم)</label>
-                                    <span id="phone-counter" dir="ltr" class="text-[11px] font-mono text-zinc-500">0 / 11</span>
-                                </div>
-                                <input
-                                    id="input-phone"
-                                    type="tel"
-                                    name="phone"
-                                    inputmode="numeric"
-                                    maxlength="11"
-                                    pattern="[0-9]{11}"
-                                    required
-                                    dir="ltr"
-                                    autocomplete="tel"
-                                    class="luxe-input text-start tracking-wider font-mono"
-                                    placeholder="09390000000"
-                                >
-                                <p id="err-phone" class="hidden text-xs text-rose-400 mt-2 font-light"></p>
-                            </div>
-
-                            <div>
-                                <label for="input-msg" class="block text-xs uppercase tracking-widest text-zinc-400 mb-1" data-i18n="form_msg">مدل گوشی و شرح مشکل</label>
-                                <textarea id="input-msg" name="message" required rows="3" class="luxe-input resize-none" data-i18n-placeholder="form_msg_ph" placeholder="مثال: آیفون ۱۳ پرو - مشکل خاموشی ناگهانی پس از آب‌خوردگی"></textarea>
-                                <p id="err-msg" class="hidden text-xs text-rose-400 mt-2 font-light"></p>
-                            </div>
-
-                            <div class="pt-3 space-y-4">
-                                <button type="submit" class="btn-copper w-full py-4 text-xs sm:text-sm uppercase tracking-widest rounded-[2px]" data-i18n="form_submit">
-                                    ارسال درخواست با پیامک 
-                                </button>
-
-                                <div class="flex items-center gap-4 text-xs text-zinc-600 uppercase">
-                                    <span class="h-px flex-grow bg-white/10"></span>
-                                    <span data-i18n="form_or">یا</span>
-                                    <span class="h-px flex-grow bg-white/10"></span>
+                            <form id="repair-form" onsubmit="handleFormSubmit(event)" novalidate class="space-y-7">
+                                <div>
+                                    <label for="input-name" class="block text-xs uppercase tracking-widest text-zinc-400 mb-1" data-i18n="form_name">نام و نام خانوادگی</label>
+                                    <input id="input-name" type="text" name="name" required autocomplete="name" class="luxe-input" data-i18n-placeholder="form_name_ph" placeholder="مثال: علی حسینی">
+                                    <p id="err-name" class="hidden text-xs text-rose-400 mt-2 font-light"></p>
                                 </div>
 
-                                <a href="tel:+989399496482" class="btn-outline-copper block w-full py-3.5 text-center text-xs uppercase tracking-widest rounded-[2px]" data-i18n="form_direct_call">
-                                    تماس مستقیم با تکنسین
-                                </a>
-                            </div>
+                                <div>
+                                    <div class="flex justify-between items-center mb-1">
+                                        <label for="input-phone" class="block text-xs uppercase tracking-widest text-zinc-400" data-i18n="form_phone">شماره تماس (۱۱ رقم)</label>
+                                        <span id="phone-counter" dir="ltr" class="text-[11px] font-mono text-zinc-500">0 / 11</span>
+                                    </div>
+                                    <input
+                                        id="input-phone"
+                                        type="tel"
+                                        name="phone"
+                                        inputmode="numeric"
+                                        maxlength="11"
+                                        pattern="[0-9]{11}"
+                                        required
+                                        dir="ltr"
+                                        autocomplete="tel"
+                                        class="luxe-input text-start tracking-wider font-mono"
+                                        placeholder="09390000000"
+                                    >
+                                    <p id="err-phone" class="hidden text-xs text-rose-400 mt-2 font-light"></p>
+                                </div>
 
-                            <!-- Status / Desktop Fallback Box -->
-                            <!-- Status / Desktop-to-Phone Handoff Box -->
-                            <div id="form-status-box" class="hidden border border-copper/40 bg-copper/[0.05] p-6 rounded-[2px] text-center space-y-5">
-                                <p id="form-status-text" class="text-copper text-xs sm:text-sm font-light leading-relaxed"></p>
+                                <div>
+                                    <label for="input-msg" class="block text-xs uppercase tracking-widest text-zinc-400 mb-1" data-i18n="form_msg">مدل گوشی و شرح مشکل</label>
+                                    <textarea id="input-msg" name="message" required rows="3" class="luxe-input resize-none" data-i18n-placeholder="form_msg_ph" placeholder="مثال: آیفون ۱۳ پرو - مشکل خاموشی ناگهانی پس از آب‌خوردگی"></textarea>
+                                    <p id="err-msg" class="hidden text-xs text-rose-400 mt-2 font-light"></p>
+                                </div>
 
-                                <!-- QR Code Container (Desktop Only) -->
-                                <div id="qr-handoff-wrapper" class="hidden flex-col items-center gap-4 pt-2">
-                                   <div id="sms-qr-code" class="bg-white p-3 rounded-[2px] w-52 h-52 flex items-center justify-center shadow-lg"></div>
-                                    <p id="qr-hint-text" class="text-[11px] text-zinc-400 font-light max-w-xs leading-relaxed"></p>
+                                <div class="pt-3 space-y-4">
+                                    <button type="submit" class="btn-copper w-full py-4 text-xs sm:text-sm uppercase tracking-widest rounded-[2px]" data-i18n="form_submit">
+                                        ارسال درخواست تعمیرات  
+                                    </button>
 
-                                    <div class="flex flex-col sm:flex-row items-center justify-center gap-3 w-full pt-1">
-                                        <a id="desktop-sms-link" href="#" class="btn-copper w-full sm:w-auto px-5 py-2.5 text-xs rounded-[2px]"></a>
-                                        <button id="copy-sms-btn" type="button" class="btn-outline-copper w-full sm:w-auto px-5 py-2.5 text-xs rounded-[2px]"></button>
+                                    <div class="flex items-center gap-4 text-xs text-zinc-600 uppercase">
+                                        <span class="h-px flex-grow bg-white/10"></span>
+                                        <span data-i18n="form_or">یا</span>
+                                        <span class="h-px flex-grow bg-white/10"></span>
+                                    </div>
+
+                                    <a href="tel:+989399496482" class="btn-outline-copper block w-full py-3.5 text-center text-xs uppercase tracking-widest rounded-[2px]" data-i18n="form_direct_call">
+                                        تماس مستقیم با تکنسین
+                                    </a>
+                                </div>
+
+                                <!-- Status / Desktop-to-Phone QR Handoff -->
+                                <div id="form-status-box" class="hidden border border-copper/40 bg-copper/[0.05] p-6 rounded-[2px] text-center space-y-5">
+                                    <p id="form-status-text" class="text-copper text-xs sm:text-sm font-light leading-relaxed"></p>
+
+                                    <div id="qr-handoff-wrapper" class="hidden flex-col items-center gap-4 pt-2">
+                                        <div id="sms-qr-code" class="bg-white p-3 rounded-[2px] w-52 h-52 flex items-center justify-center shadow-lg"></div>
+                                        <p id="qr-hint-text" class="text-[11px] text-zinc-400 font-light max-w-xs leading-relaxed"></p>
+
+                                        <div class="flex flex-col sm:flex-row items-center justify-center gap-3 w-full pt-1">
+                                            <a id="desktop-sms-link" href="#" class="btn-copper w-full sm:w-auto px-5 py-2.5 text-xs rounded-[2px]"></a>
+                                            <button id="copy-sms-btn" type="button" class="btn-outline-copper w-full sm:w-auto px-5 py-2.5 text-xs rounded-[2px]"></button>
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
-                          </form>
+                            </form>
                         </div>
 
                     </div>
@@ -766,58 +713,154 @@
         </section>
     </main>
 
-    <!-- 8. Footer -->
-    <footer class="border-t border-white/10 bg-obsidian-950 py-10">
-        <div class="max-w-7xl mx-auto px-5 sm:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
-            <div class="text-sm tracking-widest uppercase flex items-baseline gap-1">
-                <strong class="font-bold text-white" data-i18n="brand_part1">روپیا</strong>
-                <span class="font-extralight text-zinc-500" data-i18n="brand_part2">فیکس</span>
-            </div>
+    <!-- 8. Footer with Full Blended Brand Mark -->
+    <footer class="border-t border-white/10 bg-obsidian-950 py-14">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 flex flex-col items-center gap-8">
 
-            <p class="text-zinc-500 text-xs font-light text-center" data-i18n="footer_copy">
-                &copy; ۲۰۲۵ روپیا فیکس — تمامی حقوق محفوظ است.
-            </p>
+            <!-- Full Logo Showcase -->
+            <a href="#hero" class="block w-28 sm:w-32 transition-transform duration-500 ease-apple hover:scale-105">
+                <img
+                    src="./images/logo.png"
+                    alt="Ropya Official Logo"
+                    data-logo-img
+                    class="w-full h-auto object-contain logo-blend"
+                >
+            </a>
 
-            <div class="flex items-center gap-5">
-                <a href="#" aria-label="Instagram" class="text-zinc-500 hover:text-copper transition-colors duration-300">
-                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-                </a>
-                <a href="#" aria-label="Telegram" class="text-zinc-500 hover:text-copper transition-colors duration-300">
-                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
-                </a>
+            <div class="w-full h-px bg-gradient-to-r from-transparent via-white/10 to-transparent"></div>
+
+            <div class="w-full flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-zinc-500 text-xs font-light text-center md:text-start" data-i18n="footer_copy">
+                    &copy; ۲۰۲۵ روپیا فیکس — تمامی حقوق محفوظ است.
+                </p>
+
+                <div class="flex items-center gap-5">
+                    <a href="#" aria-label="Instagram" class="text-zinc-500 hover:text-copper transition-colors duration-300">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                    </a>
+                    <a href="#" aria-label="Telegram" class="text-zinc-500 hover:text-copper transition-colors duration-300">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+                    </a>
+                </div>
             </div>
         </div>
     </footer>
 
     <!-- Mobile Handoff Modal (Shown when opened via Desktop QR Code) -->
-<div id="sms-handoff-modal" class="hidden fixed inset-0 z-[70] bg-obsidian-950/95 backdrop-blur-xl flex items-center justify-center p-5">
-    <div class="luxe-card max-w-md w-full p-7 sm:p-8 rounded-[2px] space-y-6 text-center">
-        <div class="w-12 h-12 mx-auto border border-copper/40 flex items-center justify-center text-copper">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
-            </svg>
-        </div>
+    <div id="sms-handoff-modal" class="hidden fixed inset-0 z-[70] bg-obsidian-950/95 backdrop-blur-xl flex items-center justify-center p-5">
+        <div class="luxe-card max-w-md w-full p-7 sm:p-8 rounded-[2px] space-y-6 text-center">
+            <div class="w-16 h-16 mx-auto border border-copper/45 bg-obsidian-950 overflow-hidden flex items-center justify-center rounded-full">
+                <img
+                    src="./images/logo.png"
+                    alt="Ropya Logo"
+                    data-logo-img
+                    class="w-full h-full logo-blend logo-emblem-crop"
+                >
+            </div>
 
-        <div class="space-y-2">
-            <h3 id="handoff-title" class="text-xl font-bold text-white">پیامک شما آماده ارسال است</h3>
-            <p id="handoff-desc" class="text-xs sm:text-sm text-zinc-400 font-light">برای ورود به برنامه پیامک گوشی و ارسال درخواست، دکمه زیر را لمس کنید:</p>
-        </div>
+            <div class="space-y-2">
+                <h3 id="handoff-title" class="text-xl font-bold text-white">پیامک شما آماده ارسال است</h3>
+                <p id="handoff-desc" class="text-xs sm:text-sm text-zinc-400 font-light">برای ورود به برنامه پیامک گوشی و ارسال درخواست، دکمه زیر را لمس کنید:</p>
+            </div>
 
-        <pre id="handoff-preview" class="text-start text-xs sm:text-sm text-zinc-200 bg-obsidian-950/80 border border-white/10 p-4 rounded-[2px] whitespace-pre-wrap font-fa leading-relaxed"></pre>
+            <pre id="handoff-preview" class="text-start text-xs sm:text-sm text-zinc-200 bg-obsidian-950/80 border border-white/10 p-4 rounded-[2px] whitespace-pre-wrap font-fa leading-relaxed"></pre>
 
-        <div class="space-y-3 pt-1">
-            <a id="handoff-open-sms" href="#" class="btn-copper block w-full py-4 text-sm rounded-[2px]">
-                باز کردن پیامک و ارسال
-            </a>
-            <button id="handoff-close-btn" type="button" class="btn-outline-copper w-full py-3 text-xs rounded-[2px]">
-                بستن و مشاهده سایت
-            </button>
+            <div class="space-y-3 pt-1">
+                <a id="handoff-open-sms" href="#" class="btn-copper block w-full py-4 text-sm rounded-[2px]">
+                    باز کردن پیامک و ارسال
+                </a>
+                <button id="handoff-close-btn" type="button" class="btn-outline-copper w-full py-3 text-xs rounded-[2px]">
+                    بستن و مشاهده سایت
+                </button>
+            </div>
         </div>
     </div>
-</div>
 
-    <!-- Scripts: i18n, Scroll Reveal, Navbar & Pointer Spotlight -->
+    <!-- Scripts -->
     <script>
+        // ساخت خودکار Favicon دایره‌ای با فوکوس روی نماد مسی R (سازگار با png / jpg / jpeg)
+        (function createCircularFavicon() {
+            const candidates = ['./images/logo.png', './images/logo.jpg', './images/logo.jpeg'];
+            let idx = 0;
+
+            function tryLoad() {
+                if (idx >= candidates.length) return;
+                const img = new Image();
+                img.crossOrigin = 'anonymous';
+                img.onload = () => {
+                    try {
+                        const size = 128;
+                        const canvas = document.createElement('canvas');
+                        canvas.width = size;
+                        canvas.height = size;
+                        const ctx = canvas.getContext('2d');
+
+                        // برش دایره‌ای کامل
+                        ctx.beginPath();
+                        ctx.arc(size / 2, size / 2, size / 2 - 2, 0, Math.PI * 2);
+                        ctx.closePath();
+                        ctx.clip();
+
+                        // پس‌زمینه مشکی مات
+                        ctx.fillStyle = '#09090B';
+                        ctx.fillRect(0, 0, size, size);
+
+                        // زوم تمیز روی نماد R (بدون متن ریز پایین) برای خوانایی در تب مرورگر
+                        const base = Math.min(img.naturalWidth, img.naturalHeight);
+                        const srcSize = base * 0.54;
+                        const sx = (img.naturalWidth - srcSize) / 2;
+                        const sy = img.naturalHeight * 0.17;
+                        ctx.drawImage(img, sx, sy, srcSize, srcSize, 10, 10, size - 20, size - 20);
+
+                        // کادر دایره‌ای ظریف مسی
+                        ctx.beginPath();
+                        ctx.arc(size / 2, size / 2, size / 2 - 2, 0, Math.PI * 2);
+                        ctx.strokeStyle = 'rgba(229, 152, 123, 0.8)';
+                        ctx.lineWidth = 4;
+                        ctx.stroke();
+
+                        const dataUrl = canvas.toDataURL('image/png');
+                        let link = document.getElementById('favicon');
+                        if (!link) {
+                            link = document.createElement('link');
+                            link.id = 'favicon';
+                            link.rel = 'icon';
+                            document.head.appendChild(link);
+                        }
+                        link.type = 'image/png';
+                        link.href = dataUrl;
+                    } catch {
+                        // روی فایل لوکال (file://) مرورگر اجازه خروجی Canvas نمی‌دهد؛ روی GitHub Pages کامل کار می‌کند
+                    }
+                };
+                img.onerror = () => {
+                    idx++;
+                    tryLoad();
+                };
+                img.src = candidates[idx];
+            }
+
+            tryLoad();
+        })();
+
+        // پشتیبانی خودکار از پسوندهای png / jpg / jpeg برای فایل لوگو در فوتر و مودال
+        (function initLogoFallback() {
+            const extensions = ['./images/logo.jpg', './images/logo.jpeg'];
+            document.querySelectorAll('[data-logo-img]').forEach(img => {
+                let attempt = 0;
+                img.addEventListener('error', () => {
+                    if (attempt < extensions.length) {
+                        img.src = extensions[attempt++];
+                    } else {
+                        const fallback = document.createElement('span');
+                        fallback.className = 'font-en font-bold text-copper text-lg tracking-widest';
+                        fallback.textContent = 'ROPYA';
+                        img.replaceWith(fallback);
+                    }
+                });
+            });
+        })();
+
         const dict = {
             en: {
                 page_title: "RopyaFix | Precision Mobile Repair Lab",
@@ -872,7 +915,7 @@
                 prod_cta: "Check Availability",
                 port_kicker: "04 / CASE STUDIES",
                 port_title: "Selected Repairs",
-                port_desc: "A closer look at delicate board restorations completed at the RopyaFix lab.",
+                port_desc: "A closer look at delicate board restorations completed at the Ropya lab.",
                 port_item1_title: "Board Trace Restoration",
                 port_item1_desc: "Rebuilding torn CPU pads via microscopic jumper wiring.",
                 port_item2_title: "OEM Glass Refurbishing",
@@ -888,13 +931,12 @@
                 contact_email_title: "Email",
                 form_name: "Full Name",
                 form_name_ph: "e.g. Alex Morgan",
-                form_phone: "Phone Number",
+                form_phone: "Phone Number (11 digits)",
                 form_msg: "Device Model & Issue",
                 form_msg_ph: "e.g. iPhone 13 Pro — no power after liquid spill",
-                form_submit: "Send Repair Request",
+                form_submit: "Send Request via SMS",
                 form_or: "OR",
                 form_direct_call: "Call Technician Directly",
-                form_success: "Request received. We will contact you shortly.",
                 footer_copy: "&copy; 2025 RopyaFix — All rights reserved."
             },
             fa: {
@@ -966,18 +1008,20 @@
                 contact_email_title: "ایمیل",
                 form_name: "نام و نام خانوادگی",
                 form_name_ph: "مثال: علی حسینی",
-                form_phone: "شماره تماس",
+                form_phone: "شماره تماس (۱۱ رقم)",
                 form_msg: "مدل گوشی و شرح مشکل",
                 form_msg_ph: "مثال: آیفون ۱۳ پرو - مشکل خاموشی ناگهانی پس از آب‌خوردگی",
-                form_submit: "ارسال درخواست تعمیر",
+                form_submit: "ارسال درخواست با پیامک (SMS)",
                 form_or: "یا",
                 form_direct_call: "تماس مستقیم با تکنسین",
-                form_success: "درخواست شما ثبت شد. در کوتاه‌ترین زمان با شما تماس گرفته می‌شود.",
                 footer_copy: "&copy; ۲۰۲۵ روپیا فیکس — تمامی حقوق محفوظ است."
             }
         };
 
         let currentLang = 'fa';
+        const SHOP_SMS_NUMBER = '+989399496482';
+        const LIVE_SITE_URL = 'https://ropyaaaaa.github.io/ropyaaaaa/';
+        let lastPreparedSms = '';
 
         function toggleLanguage() {
             currentLang = currentLang === 'fa' ? 'en' : 'fa';
@@ -992,23 +1036,17 @@
             document.querySelectorAll('[data-i18n]').forEach(el => {
                 const key = el.getAttribute('data-i18n');
                 if (dict[currentLang][key]) {
-                    if (el.tagName === 'TITLE') {
-                        document.title = dict[currentLang][key];
-                    } else {
-                        el.innerHTML = dict[currentLang][key];
-                    }
+                    if (el.tagName === 'TITLE') document.title = dict[currentLang][key];
+                    else el.innerHTML = dict[currentLang][key];
                 }
             });
 
             document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
                 const key = el.getAttribute('data-i18n-placeholder');
-                if (dict[currentLang][key]) {
-                    el.placeholder = dict[currentLang][key];
-                }
+                if (dict[currentLang][key]) el.placeholder = dict[currentLang][key];
             });
         }
 
-        // Mobile Drawer Logic
         function toggleMobileMenu() {
             const menu = document.getElementById('mobile-menu');
             const openIcon = document.getElementById('icon-open');
@@ -1019,26 +1057,21 @@
         }
 
         function closeMobileMenu() {
-            const menu = document.getElementById('mobile-menu');
-            menu.classList.remove('open');
+            document.getElementById('mobile-menu').classList.remove('open');
             document.getElementById('icon-open').classList.remove('hidden');
             document.getElementById('icon-close').classList.add('hidden');
         }
 
-        // Navbar Scroll State & Top Progress Bar
         const navbar = document.getElementById('navbar');
         const progressBar = document.getElementById('scroll-progress');
 
         window.addEventListener('scroll', () => {
             const scrollTop = window.scrollY;
             navbar.classList.toggle('nav-scrolled', scrollTop > 24);
-
             const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-            const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
-            progressBar.style.width = `${progress}%`;
+            progressBar.style.width = `${docHeight > 0 ? (scrollTop / docHeight) * 100 : 0}%`;
         }, { passive: true });
 
-        // Apple-style Scroll Reveal Observer
         const revealObserver = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
@@ -1050,7 +1083,6 @@
 
         document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 
-        // Subtle Cursor Spotlight on Cards (Desktop)
         document.querySelectorAll('.spotlight-card').forEach(card => {
             card.addEventListener('mousemove', (e) => {
                 const rect = card.getBoundingClientRect();
@@ -1059,270 +1091,214 @@
             });
         });
 
-        // Static Form Handler (Ready to connect to Formspree / Web3Forms / WhatsApp)
-        // شماره گیرنده پیامک (شماره خودتان)
-const SHOP_SMS_NUMBER = '+989399496482';
-
-// تبدیل اعداد فارسی و عربی به انگلیسی
-function normalizeDigits(value) {
-    return value
-        .replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d))
-        .replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
-}
-
-// تشخیص موبایل و تشخیص iOS برای فرمت صحیح لینک SMS
-function getDeviceInfo() {
-    const ua = navigator.userAgent || '';
-    const isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.maxTouchPoints > 1 && /Macintosh/i.test(ua));
-    const isMobile = isIOS || /Android|webOS|BlackBerry|IEMobile|Opera Mini/i.test(ua);
-    return { isMobile, isIOS };
-}
-
-// کنترل لحظه‌ای فیلد شماره تماس: فقط عدد و حداکثر ۱۱ رقم
-const phoneInput = document.getElementById('input-phone');
-const phoneCounter = document.getElementById('phone-counter');
-
-phoneInput.addEventListener('input', () => {
-    const cleaned = normalizeDigits(phoneInput.value).replace(/\D/g, '').slice(0, 11);
-    phoneInput.value = cleaned;
-
-    phoneCounter.textContent = `${cleaned.length} / 11`;
-    phoneCounter.classList.toggle('text-copper', cleaned.length === 11);
-    phoneCounter.classList.toggle('text-zinc-500', cleaned.length !== 11);
-
-    if (cleaned.length === 11) {
-        document.getElementById('err-phone').classList.add('hidden');
-    }
-});
-
-let lastPreparedSms = '';
-
-function showFieldError(id, msg) {
-    const el = document.getElementById(id);
-    if (msg) {
-        el.textContent = msg;
-        el.classList.remove('hidden');
-    } else {
-        el.textContent = '';
-        el.classList.add('hidden');
-    }
-}
-
-
-// آدرس اصلی سایت شما روی GitHub Pages (برای زمانی که فایل را لوکال روی کامپیوتر تست می‌کنید)
-const LIVE_SITE_URL = 'https://ropyaaaaa.github.io/ropyaaaaa/';
-
-function buildSmsUrl(number, body, isIOS) {
-    const separator = isIOS ? '&' : '?';
-    return `sms:${number}${separator}body=${encodeURIComponent(body)}`;
-}
-
-// ساخت لینک HTTPS برای قرارگیری داخل QR Code (۱۰۰٪ سازگار با شیائومی، سامسونگ و آیفون)
-function buildHandoffUrl(name, phone, message, lang) {
-    const isLiveHttp =
-        window.location.protocol.startsWith('http') &&
-        !['localhost', '127.0.0.1', ''].includes(window.location.hostname);
-
-    const base = isLiveHttp
-        ? `${window.location.origin}${window.location.pathname}`
-        : LIVE_SITE_URL;
-
-    const url = new URL(base);
-    url.searchParams.set('s', '1');
-    url.searchParams.set('n', name);
-    url.searchParams.set('p', phone);
-    url.searchParams.set('m', message);
-    if (lang === 'en') url.searchParams.set('l', 'en');
-    return url.toString();
-}
-
-// رندر QR Code برای لینک HTTPS (خالص ASCII و با تراکم پایین L برای اسکن فوری)
-function renderUrlQrCode(container, targetUrl) {
-    if (typeof qrcode === 'undefined') return false;
-    if (targetUrl.length > 900) return false;
-
-    try {
-        const qr = qrcode(0, 'L');
-        qr.addData(targetUrl, 'Byte');
-        qr.make();
-
-        container.innerHTML = qr.createSvgTag(4, 2);
-        const svg = container.querySelector('svg');
-        if (svg) {
-            svg.style.width = '100%';
-            svg.style.height = '100%';
-            svg.style.display = 'block';
+        function normalizeDigits(value) {
+            return value
+                .replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d))
+                .replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
         }
-        return true;
-    } catch {
-        return false;
-    }
-}
 
-function handleFormSubmit(e) {
-    e.preventDefault();
+        function getDeviceInfo() {
+            const ua = navigator.userAgent || '';
+            const isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.maxTouchPoints > 1 && /Macintosh/i.test(ua));
+            const isMobile = isIOS || /Android|webOS|BlackBerry|IEMobile|Opera Mini/i.test(ua);
+            return { isMobile, isIOS };
+        }
 
-    const name = document.getElementById('input-name').value.trim();
-    const phone = normalizeDigits(phoneInput.value).replace(/\D/g, '');
-    const message = document.getElementById('input-msg').value.trim();
+        function buildSmsUrl(number, body, isIOS) {
+            return `sms:${number}${isIOS ? '&' : '?'}body=${encodeURIComponent(body)}`;
+        }
 
-    const isFa = currentLang === 'fa';
-    let hasError = false;
+        function buildHandoffUrl(name, phone, message, lang) {
+            const isLiveHttp =
+                window.location.protocol.startsWith('http') &&
+                !['localhost', '127.0.0.1', ''].includes(window.location.hostname);
 
-    if (name.length < 2) {
-        showFieldError('err-name', isFa ? 'لطفاً نام و نام خانوادگی خود را وارد کنید.' : 'Please enter your full name.');
-        hasError = true;
-    } else {
-        showFieldError('err-name', '');
-    }
+            const base = isLiveHttp
+                ? `${window.location.origin}${window.location.pathname}`
+                : LIVE_SITE_URL;
 
-    if (!/^\d{11}$/.test(phone)) {
-        showFieldError('err-phone', isFa ? 'شماره تماس باید فقط شامل عدد و دقیقاً ۱۱ رقم باشد (مثال: 09391234567).' : 'Phone number must be strictly 11 numeric digits.');
-        hasError = true;
-    } else {
-        showFieldError('err-phone', '');
-    }
+            const url = new URL(base);
+            url.searchParams.set('s', '1');
+            url.searchParams.set('n', name);
+            url.searchParams.set('p', phone);
+            url.searchParams.set('m', message);
+            if (lang === 'en') url.searchParams.set('l', 'en');
+            return url.toString();
+        }
 
-    if (message.length < 4) {
-        showFieldError('err-msg', isFa ? 'لطفاً مدل گوشی و شرح مشکل را بنویسید.' : 'Please describe your device model and issue.');
-        hasError = true;
-    } else {
-        showFieldError('err-msg', '');
-    }
+        function renderUrlQrCode(container, targetUrl) {
+            if (typeof qrcode === 'undefined' || targetUrl.length > 900) return false;
+            try {
+                const qr = qrcode(0, 'L');
+                qr.addData(targetUrl, 'Byte');
+                qr.make();
+                container.innerHTML = qr.createSvgTag(4, 2);
+                const svg = container.querySelector('svg');
+                if (svg) {
+                    svg.style.width = '100%';
+                    svg.style.height = '100%';
+                    svg.style.display = 'block';
+                }
+                return true;
+            } catch {
+                return false;
+            }
+        }
 
-    if (hasError) return;
+        const phoneInput = document.getElementById('input-phone');
+        const phoneCounter = document.getElementById('phone-counter');
 
-    const smsBody = isFa
-        ? `نام: ${name} \nمشکل: ${message}`
-        : `Name: ${name} \nIssue: ${message}`;
+        phoneInput.addEventListener('input', () => {
+            const cleaned = normalizeDigits(phoneInput.value).replace(/\D/g, '').slice(0, 11);
+            phoneInput.value = cleaned;
+            phoneCounter.textContent = `${cleaned.length} / 11`;
+            phoneCounter.classList.toggle('text-copper', cleaned.length === 11);
+            phoneCounter.classList.toggle('text-zinc-500', cleaned.length !== 11);
+            if (cleaned.length === 11) document.getElementById('err-phone').classList.add('hidden');
+        });
 
-    lastPreparedSms = smsBody;
+        function showFieldError(id, msg) {
+            const el = document.getElementById(id);
+            el.textContent = msg || '';
+            el.classList.toggle('hidden', !msg);
+        }
 
-    const statusBox = document.getElementById('form-status-box');
-    const statusText = document.getElementById('form-status-text');
-    const qrWrapper = document.getElementById('qr-handoff-wrapper');
-    const qrContainer = document.getElementById('sms-qr-code');
-    const qrHint = document.getElementById('qr-hint-text');
-    const desktopSmsLink = document.getElementById('desktop-sms-link');
-    const copyBtn = document.getElementById('copy-sms-btn');
+        function handleFormSubmit(e) {
+            e.preventDefault();
 
-    const { isMobile, isIOS } = getDeviceInfo();
-    const smsUrl = buildSmsUrl(SHOP_SMS_NUMBER, smsBody, isIOS);
+            const name = document.getElementById('input-name').value.trim();
+            const phone = normalizeDigits(phoneInput.value).replace(/\D/g, '');
+            const message = document.getElementById('input-msg').value.trim();
+            const isFa = currentLang === 'fa';
+            let hasError = false;
 
-    statusBox.classList.remove('hidden');
+            if (name.length < 2) {
+                showFieldError('err-name', isFa ? 'لطفاً نام و نام خانوادگی خود را وارد کنید.' : 'Please enter your full name.');
+                hasError = true;
+            } else showFieldError('err-name', '');
 
-    if (isMobile) {
-        qrWrapper.classList.add('hidden');
-        qrWrapper.classList.remove('flex');
-        statusText.textContent = isFa
-            ? 'در حال باز کردن اپلیکیشن پیامک گوشی شما... لطفاً دکمه ارسال را بزنید.'
-            : 'Opening your SMS app... Please tap Send.';
-        window.location.href = smsUrl;
-    } else {
-        const handoffUrl = buildHandoffUrl(name, phone, message, currentLang);
-        const qrRendered = renderUrlQrCode(qrContainer, handoffUrl);
+            if (!/^\d{11}$/.test(phone)) {
+                showFieldError('err-phone', isFa ? 'شماره تماس باید فقط شامل عدد و دقیقاً ۱۱ رقم باشد (مثال: 09391234567).' : 'Phone number must be strictly 11 numeric digits.');
+                hasError = true;
+            } else showFieldError('err-phone', '');
 
-        statusText.textContent = isFa
-            ? 'برای انتقال پیامک به گوشی خود، کد زیر را اسکن و لینک را باز کنید:'
-            : 'Scan the QR code below and open the link on your phone to send the SMS:';
+            if (message.length < 4) {
+                showFieldError('err-msg', isFa ? 'لطفاً مدل گوشی و شرح مشکل را بنویسید.' : 'Please describe your device model and issue.');
+                hasError = true;
+            } else showFieldError('err-msg', '');
 
-        qrContainer.classList.toggle('hidden', !qrRendered);
-        qrHint.textContent = qrRendered
-            ? (isFa
-                ? 'پس از باز شدن لینک روی گوشی، صفحه پیامک با شماره و متن آماده باز می‌شود.'
-                : 'Opening the link on your phone launches your Messages app with everything pre-filled.')
-            : (isFa
-                ? 'متن درخواست طولانی است؛ می‌توانید آن را کپی کرده یا از پیامک سیستم ارسال کنید.'
-                : 'Message is too long for QR; copy it or use your desktop SMS app.');
+            if (hasError) return;
 
-        desktopSmsLink.href = `sms:${SHOP_SMS_NUMBER}?body=${encodeURIComponent(smsBody)}`;
-        desktopSmsLink.textContent = isFa ? 'باز کردن در پیامک کامپیوتر (Phone Link)' : 'Open Desktop SMS App';
-        copyBtn.textContent = isFa ? 'کپی متن پیامک' : 'Copy SMS Text';
+            const smsBody = isFa
+                ? `نام: ${name} \nمشکل: ${message}`
+                : `Name: ${name} \nIssue: ${message}`;
 
-        qrWrapper.classList.remove('hidden');
-        qrWrapper.classList.add('flex');
-    }
-}
+            lastPreparedSms = smsBody;
 
-// بررسی باز شدن صفحه روی موبایل از طریق اسکن QR Code دسکتاپ
-(function handleIncomingQrSms() {
-    const params = new URLSearchParams(window.location.search);
-    if (params.get('s') !== '1') return;
+            const statusBox = document.getElementById('form-status-box');
+            const statusText = document.getElementById('form-status-text');
+            const qrWrapper = document.getElementById('qr-handoff-wrapper');
+            const qrContainer = document.getElementById('sms-qr-code');
+            const qrHint = document.getElementById('qr-hint-text');
+            const desktopSmsLink = document.getElementById('desktop-sms-link');
+            const copyBtn = document.getElementById('copy-sms-btn');
 
-    const name = (params.get('n') || '').trim();
-    const phone = normalizeDigits(params.get('p') || '').replace(/\D/g, '');
-    const message = (params.get('m') || '').trim();
-    const isEn = params.get('l') === 'en';
+            const { isMobile, isIOS } = getDeviceInfo();
+            statusBox.classList.remove('hidden');
 
-    if (!name || !message) return;
+            if (isMobile) {
+                qrWrapper.classList.add('hidden');
+                qrWrapper.classList.remove('flex');
+                statusText.textContent = isFa
+                    ? 'در حال باز کردن اپلیکیشن پیامک گوشی شما... لطفاً دکمه ارسال را بزنید.'
+                    : 'Opening your SMS app... Please tap Send.';
+                window.location.href = buildSmsUrl(SHOP_SMS_NUMBER, smsBody, isIOS);
+            } else {
+                const handoffUrl = buildHandoffUrl(name, phone, message, currentLang);
+                const qrRendered = renderUrlQrCode(qrContainer, handoffUrl);
 
-    const smsBody = isEn
-        ? `Name: ${name}\nPhone: ${phone}\nIssue: ${message}`
-        : `نام: ${name}\nشماره: ${phone}\nمشکل: ${message}`;
+                statusText.textContent = isFa
+                    ? 'برای انتقال پیامک به گوشی خود، کد زیر را اسکن و لینک را باز کنید:'
+                    : 'Scan the QR code below and open the link on your phone to send the SMS:';
 
-    const { isIOS } = getDeviceInfo();
-    const smsUrl = buildSmsUrl(SHOP_SMS_NUMBER, smsBody, isIOS);
+                qrContainer.classList.toggle('hidden', !qrRendered);
+                qrHint.textContent = qrRendered
+                    ? (isFa
+                        ? 'پس از باز شدن لینک روی گوشی، صفحه پیامک با شماره و متن آماده باز می‌شود.'
+                        : 'Opening the link on your phone launches your Messages app with everything pre-filled.')
+                    : (isFa
+                        ? 'متن درخواست طولانی است؛ می‌توانید آن را کپی کرده یا از پیامک سیستم ارسال کنید.'
+                        : 'Message is too long for QR; copy it or use your desktop SMS app.');
 
-    const modal = document.getElementById('sms-handoff-modal');
-    const titleEl = document.getElementById('handoff-title');
-    const descEl = document.getElementById('handoff-desc');
-    const previewEl = document.getElementById('handoff-preview');
-    const openBtn = document.getElementById('handoff-open-sms');
-    const closeBtn = document.getElementById('handoff-close-btn');
+                desktopSmsLink.href = `sms:${SHOP_SMS_NUMBER}?body=${encodeURIComponent(smsBody)}`;
+                desktopSmsLink.textContent = isFa ? 'باز کردن در پیامک کامپیوتر (Phone Link)' : 'Open Desktop SMS App';
+                copyBtn.textContent = isFa ? 'کپی متن پیامک' : 'Copy SMS Text';
 
-    if (isEn) {
-        titleEl.textContent = 'Your SMS Is Ready';
-        descEl.textContent = 'Tap below to open your Messages app and send your repair request:';
-        openBtn.textContent = 'Open SMS & Send';
-        closeBtn.textContent = 'Close & View Site';
-    }
+                qrWrapper.classList.remove('hidden');
+                qrWrapper.classList.add('flex');
+            }
+        }
 
-    // استفاده از textContent برای امنیت کامل (جلوگیری از XSS)
-    previewEl.textContent = smsBody;
-    openBtn.href = smsUrl;
-    modal.classList.remove('hidden');
+        document.getElementById('copy-sms-btn').addEventListener('click', async () => {
+            if (!lastPreparedSms) return;
+            const isFa = currentLang === 'fa';
+            const btn = document.getElementById('copy-sms-btn');
+            try {
+                await navigator.clipboard.writeText(lastPreparedSms);
+                btn.textContent = isFa ? 'کپی شد ✓' : 'Copied ✓';
+                setTimeout(() => {
+                    btn.textContent = isFa ? 'کپی متن پیامک' : 'Copy SMS Text';
+                }, 2500);
+            } catch {
+                btn.textContent = isFa ? 'کپی ناموفق بود' : 'Copy failed';
+            }
+        });
 
-    closeBtn.addEventListener('click', () => {
-        modal.classList.add('hidden');
-        window.history.replaceState({}, document.title, window.location.pathname);
-    });
+        (function handleIncomingQrSms() {
+            const params = new URLSearchParams(window.location.search);
+            if (params.get('s') !== '1') return;
 
-    // تلاش برای باز کردن خودکار اپلیکیشن پیامک (در صورت اجازه مرورگر گوشی)
-    setTimeout(() => {
-        window.location.href = smsUrl;
-    }, 350);
-})();
- 
-document.getElementById('copy-sms-btn').addEventListener('click', async () => {
-    if (!lastPreparedSms) return;
-    const isFa = currentLang === 'fa';
-    const btn = document.getElementById('copy-sms-btn');
-    try {
-        await navigator.clipboard.writeText(lastPreparedSms);
-        btn.textContent = isFa ? 'کپی شد ✓' : 'Copied ✓';
-        setTimeout(() => {
-            btn.textContent = isFa ? 'کپی متن پیامک' : 'Copy SMS Text';
-        }, 2500);
-    } catch {
-        btn.textContent = isFa ? 'کپی ناموفق بود' : 'Copy failed';
-    }
-});
- 
-// // دکمه کپی متن در نسخه دسکتاپ
-// document.getElementById('copy-sms-btn').addEventListener('click', async () => {
-//     if (!lastPreparedSms) return;
-//     const isFa = currentLang === 'fa';
-//     const btn = document.getElementById('copy-sms-btn');
-//     try {
-//         await navigator.clipboard.writeText(lastPreparedSms);
-//         btn.textContent = isFa ? 'کپی شد ✓' : 'Copied ✓';
-//         setTimeout(() => {
-//             btn.textContent = isFa ? 'کپی متن پیامک' : 'Copy SMS Text';
-//         }, 2500);
-//     } catch {
-//         btn.textContent = isFa ? 'کپی ناموفق بود' : 'Copy failed';
-//     }
-// });
+            const name = (params.get('n') || '').trim();
+            const phone = normalizeDigits(params.get('p') || '').replace(/\D/g, '');
+            const message = (params.get('m') || '').trim();
+            const isEn = params.get('l') === 'en';
+
+            if (!name || !message) return;
+
+            const smsBody = isEn
+                ? `Name: ${name} \nIssue: ${message}`
+                : `نام: ${name} \nمشکل: ${message}`;
+
+            const { isIOS } = getDeviceInfo();
+            const smsUrl = buildSmsUrl(SHOP_SMS_NUMBER, smsBody, isIOS);
+
+            const modal = document.getElementById('sms-handoff-modal');
+            const titleEl = document.getElementById('handoff-title');
+            const descEl = document.getElementById('handoff-desc');
+            const previewEl = document.getElementById('handoff-preview');
+            const openBtn = document.getElementById('handoff-open-sms');
+            const closeBtn = document.getElementById('handoff-close-btn');
+
+            if (isEn) {
+                titleEl.textContent = 'Your SMS Is Ready';
+                descEl.textContent = 'Tap below to open your Messages app and send your repair request:';
+                openBtn.textContent = 'Open SMS & Send';
+                closeBtn.textContent = 'Close & View Site';
+            }
+
+            previewEl.textContent = smsBody;
+            openBtn.href = smsUrl;
+            modal.classList.remove('hidden');
+
+            closeBtn.addEventListener('click', () => {
+                modal.classList.add('hidden');
+                window.history.replaceState({}, document.title, window.location.pathname);
+            });
+
+            setTimeout(() => {
+                window.location.href = smsUrl;
+            }, 350);
+        })();
     </script>
 </body>
 </html>
