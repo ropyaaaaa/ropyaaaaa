@@ -3,32 +3,43 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Expert Mobile Phone Repair Services. Professional microsoldering, screen replacement, and hardware diagnostics. تعمیرات تخصصی موبایل و سخت‌افزار.">
-    <meta name="keywords" content="Mobile Repair, Phone Screen, Battery Replacement, Microsoldering, تعمیرات موبایل, تعویض باتری, تعمیر ال سی دی">
-    <title data-i18n="page_title">تعمیرات تخصصی موبایل | روپیا فیکس</title>
+    <meta name="description" content="روپیا فیکس | خدمات تخصصی تعمیرات موبایل، میکروسولدری برد، تعویض نمایشگر اورجینال و عیب‌یابی سخت‌افزار با استاندارد آزمایشگاهی.">
+    <meta name="keywords" content="Mobile Repair, Microsoldering, RopyaFix, تعمیرات موبایل شاهین شهر, میکروسولدری, تعویض ال سی دی, روپیا فیکس">
+    <meta name="theme-color" content="#09090B">
+    <title data-i18n="page_title">روپیا فیکس | تعمیرات تخصصی موبایل</title>
 
-    <!-- Google Fonts: Vazirmatn for Farsi/Arabic, Inter for English -->
+    <!-- Fonts: Vazirmatn (Persian) + Cormorant Garamond & Inter (Luxury Editorial English) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Vazirmatn:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@200;300;400;500;600&family=Vazirmatn:wght@200;300;400;500;700;800&display=swap" rel="stylesheet">
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
-            darkMode: 'class',
             theme: {
                 extend: {
                     colors: {
-                        tech: {
-                            900: '#0f172a', // Slate 900
-                            800: '#1e293b', // Slate 800
-                            glow: '#06b6d4', // Cyan 500
-                            accent: '#38bdf8', // Light Blue
+                        obsidian: {
+                            950: '#070709',
+                            900: '#0B0B0E',
+                            800: '#121216',
+                            700: '#1A1A20',
+                        },
+                        copper: {
+                            DEFAULT: '#E5987B',
+                            light: '#F2B299',
+                            dark: '#C4775A',
+                            muted: 'rgba(229, 152, 123, 0.28)',
                         }
                     },
-                    boxShadow: {
-                        'neon': '0 0 10px rgba(6, 182, 212, 0.5), 0 0 20px rgba(6, 182, 212, 0.3)',
+                    fontFamily: {
+                        fa: ['Vazirmatn', 'sans-serif'],
+                        en: ['Inter', 'sans-serif'],
+                        serifEn: ['Cormorant Garamond', 'serif'],
+                    },
+                    transitionTimingFunction: {
+                        'apple': 'cubic-bezier(0.16, 1, 0.3, 1)',
                     }
                 }
             }
@@ -36,324 +47,687 @@
     </script>
 
     <style>
-        /* Typography Handling based on Language */
         :root {
-            --font-fa: 'Vazirmatn', sans-serif;
-            --font-en: 'Inter', sans-serif;
+            --copper: #E5987B;
+            --obsidian: #09090B;
+            --ease-apple: cubic-bezier(0.16, 1, 0.3, 1);
         }
-        
-        html[lang="fa"] { font-family: var(--font-fa); }
-        html[lang="en"] { font-family: var(--font-en); }
+
+        html[lang="fa"] { font-family: 'Vazirmatn', sans-serif; }
+        html[lang="en"] { font-family: 'Inter', sans-serif; }
+        html[lang="en"] .editorial-heading { font-family: 'Cormorant Garamond', serif; font-weight: 500; }
 
         body {
-            background-color: #0f172a;
-            color: #f8fafc;
-            background-image: 
-                radial-gradient(at 0% 0%, hsla(199, 100%, 30%, 0.15) 0px, transparent 50%),
-                radial-gradient(at 100% 100%, hsla(199, 100%, 30%, 0.15) 0px, transparent 50%);
-            background-attachment: fixed;
+            background-color: var(--obsidian);
+            color: #F4F4F5;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
         }
 
-        /* Glassmorphism utilities */
-        .glass {
-            background: rgba(30, 41, 59, 0.7);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+        /* Subtle Ambient Luxury Lighting + Studio Vignette */
+        .ambient-bg {
+            background-image:
+                radial-gradient(circle at 18% 12%, rgba(229, 152, 123, 0.08) 0%, transparent 45%),
+                radial-gradient(circle at 85% 75%, rgba(229, 152, 123, 0.05) 0%, transparent 45%);
+        }
+
+        /* Subtle Film Grain Texture for Matte Depth */
+        .grain-overlay {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 40;
+            opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        }
+
+        /* Header Scroll Blur */
+        .nav-scrolled {
+            background: rgba(9, 9, 11, 0.82);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+        }
+
+        /* Luxury Hairline Surface */
+        .luxe-card {
+            background: linear-gradient(180deg, rgba(22, 22, 26, 0.85) 0%, rgba(12, 12, 15, 0.92) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            transition: border-color 0.5s var(--ease-apple), transform 0.5s var(--ease-apple), box-shadow 0.5s var(--ease-apple);
+            position: relative;
+        }
+
+        .luxe-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(450px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(229, 152, 123, 0.09), transparent 45%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            pointer-events: none;
+        }
+
+        .luxe-card:hover::before {
+            opacity: 1;
+        }
+
+        .luxe-card:hover {
+            border-color: rgba(229, 152, 123, 0.35);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.8);
+        }
+
+        /* Minimalist Bottom-Border Inputs (Inspired by Reference) */
+        .luxe-input {
+            width: 100%;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+            padding: 0.9rem 0.25rem;
+            color: #F4F4F5;
+            font-size: 0.95rem;
+            transition: border-color 0.35s var(--ease-apple);
+        }
+
+        .luxe-input::placeholder {
+            color: rgba(161, 161, 170, 0.55);
+        }
+
+        .luxe-input:focus {
+            outline: none;
+            border-bottom-color: var(--copper);
+        }
+
+        /* Signature Buttons */
+        .btn-copper {
+            background-color: var(--copper);
+            color: #09090B;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            transition: background-color 0.35s var(--ease-apple), transform 0.35s var(--ease-apple), box-shadow 0.35s var(--ease-apple);
+        }
+
+        .btn-copper:hover {
+            background-color: #F2B299;
+            transform: translateY(-1px);
+            box-shadow: 0 10px 30px -10px rgba(229, 152, 123, 0.5);
+        }
+
+        .btn-copper:active {
+            transform: scale(0.985);
+        }
+
+        .btn-outline-copper {
+            border: 1px solid rgba(229, 152, 123, 0.45);
+            color: #F4F4F5;
+            background: transparent;
+            letter-spacing: 0.04em;
+            transition: all 0.35s var(--ease-apple);
+        }
+
+        .btn-outline-copper:hover {
+            border-color: var(--copper);
+            background: rgba(229, 152, 123, 0.1);
+            color: var(--copper);
+        }
+
+        /* Apple-style Scroll Reveal Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.9s var(--ease-apple), transform 0.9s var(--ease-apple);
+            will-change: opacity, transform;
+        }
+
+        .reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-delay-1 { transition-delay: 100ms; }
+        .reveal-delay-2 { transition-delay: 200ms; }
+        .reveal-delay-3 { transition-delay: 300ms; }
+        .reveal-delay-4 { transition-delay: 400ms; }
+
+        /* Hero Landing Choreography */
+        @keyframes heroFadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(26px);
+                filter: blur(4px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+                filter: blur(0);
+            }
+        }
+
+        @keyframes heroImageReveal {
+            from {
+                opacity: 0;
+                transform: scale(1.04);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .hero-animate {
+            opacity: 0;
+            animation: heroFadeUp 1s var(--ease-apple) forwards;
+        }
+
+        .hero-img-animate {
+            opacity: 0;
+            animation: heroImageReveal 1.25s var(--ease-apple) 0.2s forwards;
+        }
+
+        /* Monochrome-to-Rich Image Hover */
+        .mono-img {
+            filter: grayscale(85%) contrast(1.08) brightness(0.85);
+            transition: filter 0.7s var(--ease-apple), transform 0.8s var(--ease-apple);
+        }
+
+        .group:hover .mono-img {
+            filter: grayscale(10%) contrast(1.02) brightness(0.98);
+            transform: scale(1.05);
+        }
+
+        /* Mobile Menu Smooth Transition */
+        #mobile-menu {
+            max-height: 0;
+            overflow: hidden;
+            opacity: 0;
+            transition: max-height 0.45s var(--ease-apple), opacity 0.35s ease;
+        }
+
+        #mobile-menu.open {
+            max-height: 460px;
+            opacity: 1;
         }
 
         /* Custom Scrollbar */
-        ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: #0f172a; }
-        ::-webkit-scrollbar-thumb { background: #38bdf8; border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: #0284c7; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #09090B; }
+        ::-webkit-scrollbar-thumb { background: #27272A; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--copper); }
+
+        @media (prefers-reduced-motion: reduce) {
+            .reveal, .hero-animate, .hero-img-animate {
+                animation: none !important;
+                transition: none !important;
+                opacity: 1 !important;
+                transform: none !important;
+                filter: none !important;
+            }
+        }
     </style>
 </head>
-<body class="antialiased min-h-screen flex flex-col">
+<body class="ambient-bg min-h-screen flex flex-col selection:bg-copper selection:text-obsidian-950">
 
-    <!-- Header / Navbar -->
-    <header class="fixed w-full top-0 z-50 glass shadow-lg">
-        <div class="container mx-auto px-4 lg:px-8 py-4 flex justify-between items-center">
-            <!-- Logo -->
-            <a href="#" class="flex items-center gap-2 text-2xl font-bold text-tech-glow hover:text-tech-accent transition-colors">
-                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
-                </svg>
-                <span data-i18n="nav_logo">RopyaFix</span>
+    <!-- Film Grain Layer -->
+    <div class="grain-overlay" aria-hidden="true"></div>
+
+    <!-- Top Scroll Progress Hairline -->
+    <div id="scroll-progress" class="fixed top-0 start-0 h-[2px] bg-copper z-[60] w-0 transition-[width] duration-75"></div>
+
+    <!-- 1. Header / Navigation -->
+    <header id="navbar" class="fixed w-full top-0 z-50 transition-all duration-500">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 py-5 flex justify-between items-center">
+            <!-- Brand Wordmark (Haute Style Contrast) -->
+            <a href="#hero" class="flex items-center gap-3 group">
+                <span class="w-8 h-8 border border-copper/50 flex items-center justify-center text-copper group-hover:border-copper group-hover:bg-copper/10 transition-all duration-300">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                    </svg>
+                </span>
+                <span class="text-lg sm:text-xl tracking-widest uppercase flex items-baseline gap-1">
+                    <strong class="font-bold text-white" data-i18n="brand_part1">روپیا</strong>
+                    <span class="font-extralight text-zinc-400" data-i18n="brand_part2">فیکس</span>
+                </span>
             </a>
 
-            <!-- Desktop Nav -->
-            <nav class="hidden md:flex gap-6 items-center font-medium">
-                <a href="#hero" class="hover:text-tech-glow transition-colors" data-i18n="nav_home">خانه</a>
-                <a href="#skills" class="hover:text-tech-glow transition-colors" data-i18n="nav_skills">مهارت‌ها</a>
-                <a href="#services" class="hover:text-tech-glow transition-colors" data-i18n="nav_services">خدمات</a>
-                <a href="#products" class="hover:text-tech-glow transition-colors" data-i18n="nav_products">محصولات</a>
-                <a href="#portfolio" class="hover:text-tech-glow transition-colors" data-i18n="nav_portfolio">نمونه کارها</a>
-                <a href="#contact" class="hover:text-tech-glow transition-colors" data-i18n="nav_contact">تماس</a>
-                
-                <!-- Language Toggle -->
-                <button onclick="toggleLanguage()" class="ms-4 px-4 py-2 rounded-full border border-tech-glow text-tech-glow hover:bg-tech-glow hover:text-tech-900 transition-all shadow-neon font-bold flex items-center gap-2">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"></path></svg>
+            <!-- Desktop Navigation -->
+            <nav class="hidden lg:flex items-center gap-9 text-sm font-light text-zinc-300">
+                <a href="#hero" class="hover:text-copper transition-colors duration-300" data-i18n="nav_home">خانه</a>
+                <a href="#skills" class="hover:text-copper transition-colors duration-300" data-i18n="nav_skills">تخصص‌ها</a>
+                <a href="#services" class="hover:text-copper transition-colors duration-300" data-i18n="nav_services">خدمات</a>
+                <a href="#products" class="hover:text-copper transition-colors duration-300" data-i18n="nav_products">محصولات</a>
+                <a href="#portfolio" class="hover:text-copper transition-colors duration-300" data-i18n="nav_portfolio">نمونه‌کارها</a>
+                <a href="#contact" class="hover:text-copper transition-colors duration-300" data-i18n="nav_contact">تماس</a>
+
+                <div class="h-4 w-px bg-white/10 mx-1"></div>
+
+                <!-- Language Switcher -->
+                <button onclick="toggleLanguage()" class="btn-outline-copper px-4 py-1.5 text-xs uppercase tracking-widest flex items-center gap-2 rounded-[2px]">
                     <span id="lang-btn-text">EN</span>
                 </button>
             </nav>
 
-            <!-- Mobile Menu Button -->
-            <button class="md:hidden text-white hover:text-tech-glow" onclick="toggleMobileMenu()">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
-            </button>
-        </div>
-        
-        <!-- Mobile Nav Menu (Hidden by default) -->
-        <div id="mobile-menu" class="hidden md:hidden glass border-t border-slate-700">
-            <nav class="flex flex-col items-start p-4 gap-4">
-                <a href="#hero" class="w-full text-start hover:text-tech-glow" data-i18n="nav_home">خانه</a>
-                <a href="#skills" class="w-full text-start hover:text-tech-glow" data-i18n="nav_skills">مهارت‌ها</a>
-                <a href="#services" class="w-full text-start hover:text-tech-glow" data-i18n="nav_services">خدمات</a>
-                <a href="#products" class="w-full text-start hover:text-tech-glow" data-i18n="nav_products">محصولات</a>
-                <a href="#portfolio" class="w-full text-start hover:text-tech-glow" data-i18n="nav_portfolio">نمونه کارها</a>
-                <a href="#contact" class="w-full text-start hover:text-tech-glow" data-i18n="nav_contact">تماس</a>
-                <button onclick="toggleLanguage()" class="mt-2 px-4 py-2 w-full text-center rounded-lg bg-tech-glow text-tech-900 font-bold">
-                    <span id="lang-btn-text-mobile">Switch to English</span>
+            <!-- Mobile / Tablet Controls -->
+            <div class="flex lg:hidden items-center gap-3">
+                <button onclick="toggleLanguage()" class="btn-outline-copper px-3 py-1.5 text-xs uppercase tracking-widest rounded-[2px]">
+                    <span id="lang-btn-text-sm">EN</span>
                 </button>
+                <button id="menu-toggle-btn" onclick="toggleMobileMenu()" aria-label="Toggle Menu" class="p-2 text-zinc-200 hover:text-copper transition-colors">
+                    <svg id="icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h10"></path>
+                    </svg>
+                    <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Drawer -->
+        <div id="mobile-menu" class="lg:hidden bg-obsidian-900/95 backdrop-blur-xl border-b border-white/10">
+            <nav class="flex flex-col px-6 py-6 gap-5 text-sm font-light text-zinc-300">
+                <a href="#hero" onclick="closeMobileMenu()" class="hover:text-copper transition-colors py-1 border-b border-white/5" data-i18n="nav_home">خانه</a>
+                <a href="#skills" onclick="closeMobileMenu()" class="hover:text-copper transition-colors py-1 border-b border-white/5" data-i18n="nav_skills">تخصص‌ها</a>
+                <a href="#services" onclick="closeMobileMenu()" class="hover:text-copper transition-colors py-1 border-b border-white/5" data-i18n="nav_services">خدمات</a>
+                <a href="#products" onclick="closeMobileMenu()" class="hover:text-copper transition-colors py-1 border-b border-white/5" data-i18n="nav_products">محصولات</a>
+                <a href="#portfolio" onclick="closeMobileMenu()" class="hover:text-copper transition-colors py-1 border-b border-white/5" data-i18n="nav_portfolio">نمونه‌کارها</a>
+                <a href="#contact" onclick="closeMobileMenu()" class="btn-copper text-center py-3 mt-2 rounded-[2px] text-xs uppercase tracking-widest" data-i18n="hero_btn_book">درخواست تعمیر</a>
             </nav>
         </div>
     </header>
 
-    <!-- Main Content -->
-    <main class="flex-grow pt-24">
-        
+    <main class="flex-grow">
+
         <!-- 2. Hero Section -->
-        <section id="hero" class="container mx-auto px-4 py-16 md:py-32 flex flex-col md:flex-row items-center gap-12">
-            <div class="flex-1 space-y-6 text-center md:text-start">
-                <h1 class="text-4xl md:text-6xl font-bold leading-tight">
-                    <span class="text-tech-accent block mb-2" data-i18n="hero_h1_sub">تکنسین حرفه‌ای</span>
-                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-tech-glow to-blue-500" data-i18n="hero_h1">تعمیرات تخصصی موبایل</span>
-                </h1>
-                <p class="text-slate-300 text-lg md:text-xl max-w-2xl" data-i18n="hero_desc">
-                    ارائه خدمات سریع، دقیق و با ضمانت برای رفع مشکلات سخت‌افزاری و نرم‌افزاری انواع برندهای گوشی هوشمند با استفاده از به‌روزترین تجهیزات.
-                </p>
-                <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start pt-4">
-                    <a href="#contact" class="px-8 py-3 bg-tech-glow hover:bg-cyan-400 text-tech-900 font-bold rounded-lg shadow-neon transition-all transform hover:scale-105" data-i18n="hero_btn_book">درخواست تعمیر</a>
-                    <a href="#portfolio" class="px-8 py-3 border border-slate-600 hover:border-tech-glow hover:text-tech-glow rounded-lg transition-all" data-i18n="hero_btn_work">مشاهده نمونه‌کارها</a>
+        <section id="hero" class="relative min-h-[92vh] flex items-center pt-28 pb-16 lg:pt-32 lg:pb-24 overflow-hidden">
+            <div class="max-w-7xl mx-auto px-5 sm:px-8 w-full">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+
+                    <!-- Text Column -->
+                    <div class="lg:col-span-7 space-y-8 text-center lg:text-start">
+                        <div class="hero-animate inline-flex items-center gap-3 px-3.5 py-1.5 border border-copper/30 bg-copper/[0.04] rounded-[2px]" style="animation-delay: 0.05s;">
+                            <span class="w-1.5 h-1.5 rounded-full bg-copper animate-pulse"></span>
+                            <span class="text-xs tracking-widest uppercase text-copper font-medium" data-i18n="hero_eyebrow">آزمایشگاه تخصصی سخت‌افزار و میکروسولدری</span>
+                        </div>
+
+                        <h1 class="hero-animate editorial-heading text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold leading-[1.2] tracking-tight text-white" style="animation-delay: 0.15s;">
+                            <span class="block text-zinc-400 font-light text-2xl sm:text-3xl lg:text-4xl mb-3" data-i18n="hero_h1_sub">دقتِ در سطح میکرون</span>
+                            <span data-i18n="hero_h1">تعمیرات تخصصی موبایل</span>
+                        </h1>
+
+                        <p class="hero-animate text-zinc-400 text-base sm:text-lg font-light leading-relaxed max-w-xl mx-auto lg:mx-0" style="animation-delay: 0.25s;" data-i18n="hero_desc">
+                            عیب‌یابی اصولی، ترمیم بردهای پیچیده و تعویض قطعات اورجینال انواع گوشی‌های پرچم‌دار؛ سریع، شفاف و همراه با ضمانت کتبی عملکرد.
+                        </p>
+
+                        <!-- CTA Actions -->
+                        <div class="hero-animate flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-4 pt-2" style="animation-delay: 0.35s;">
+                            <a href="#contact" class="btn-copper px-8 py-4 text-sm rounded-[2px] text-center" data-i18n="hero_btn_book">ثبت درخواست تعمیر</a>
+                            <a href="#portfolio" class="btn-outline-copper px-8 py-4 text-sm rounded-[2px] text-center" data-i18n="hero_btn_work">مشاهده نمونه‌کارها</a>
+                        </div>
+
+                        <!-- Minimal Metrics Bar -->
+                        <div class="hero-animate grid grid-cols-3 gap-6 pt-8 mt-4 border-t border-white/10 max-w-lg mx-auto lg:mx-0" style="animation-delay: 0.45s;">
+                            <div>
+                                <div class="text-2xl sm:text-3xl font-semibold text-white">100%</div>
+                                <div class="text-xs text-zinc-500 mt-1" data-i18n="stat_1">قطعات اورجینال</div>
+                            </div>
+                            <div class="border-s border-white/10 ps-5">
+                                <div class="text-2xl sm:text-3xl font-semibold text-copper">24h</div>
+                                <div class="text-xs text-zinc-500 mt-1" data-i18n="stat_2">تحویل فوری</div>
+                            </div>
+                            <div class="border-s border-white/10 ps-5">
+                                <div class="text-2xl sm:text-3xl font-semibold text-white">+1K</div>
+                                <div class="text-xs text-zinc-500 mt-1" data-i18n="stat_3">تعمیر موفق</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Visual Column (Monochrome Framed Portrait) -->
+                    <div class="lg:col-span-5 relative max-w-md mx-auto lg:max-w-none w-full">
+                        <div class="hero-img-animate relative p-3 border border-white/10 bg-obsidian-800/40">
+                            <!-- Corner Luxury Accents -->
+                            <span class="absolute -top-px -start-px w-6 h-6 border-t border-s border-copper"></span>
+                            <span class="absolute -bottom-px -end-px w-6 h-6 border-b border-e border-copper"></span>
+
+                            <div class="relative overflow-hidden aspect-[4/5] bg-obsidian-900 group">
+                                <!--
+                                    نکته مهم: عکس خود را در پوشه images داخل رپازیتوری با نام hero.jpg قرار دهید.
+                                    تا زمان آپلود، تصویر جایگزین تیره و هماهنگ نمایش داده می‌شود.
+                                -->
+                                <img
+                                    src="./images/hero.jpg"
+                                    onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=900&q=80';"
+                                    alt="RopyaFix Mobile Repair Lab"
+                                    class="w-full h-full object-cover mono-img"
+                                >
+                                <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950 via-transparent to-transparent opacity-80"></div>
+
+                                <!-- Floating Minimal Caption -->
+                                <div class="absolute bottom-5 start-5 end-5 flex justify-between items-end border-t border-white/15 pt-4">
+                                    <div>
+                                        <p class="text-[11px] uppercase tracking-widest text-copper" data-i18n="hero_badge_top">ROPYAFIX LAB</p>
+                                        <p class="text-sm text-zinc-200 font-light mt-0.5" data-i18n="hero_badge_sub">میکروسولدری و عیب‌یابی برد</p>
+                                    </div>
+                                    <span class="text-xs text-zinc-400 font-mono">01</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
                 </div>
-            </div>
-            <div class="flex-1 w-full max-w-md relative">
-                <div class="absolute inset-0 bg-tech-glow rounded-full blur-3xl opacity-20 animate-pulse"></div>
-                <img src="C:\Users\rezaee\Downloads\Telegram Desktop\photo_2026-10-31_23-23-04.jpg" alt="Mobile Repair Technician" class="relative z-10 w-full h-auto rounded-2xl shadow-2xl border border-slate-700 object-cover">
             </div>
         </section>
 
+        <!-- Hairline Divider -->
+        <div class="max-w-7xl mx-auto px-5 sm:px-8"><div class="h-px bg-gradient-to-r from-transparent via-white/10 to-transparent"></div></div>
+
         <!-- 3. Skills Section -->
-        <section id="skills" class="py-20 bg-slate-800/30 border-y border-slate-800">
-            <div class="container mx-auto px-4">
-                <div class="text-center mb-16">
-                    <h2 class="text-3xl md:text-4xl font-bold text-tech-glow mb-4" data-i18n="skills_title">مهارت‌های فنی</h2>
-                    <p class="text-slate-400 max-w-2xl mx-auto" data-i18n="skills_desc">تخصص در سطح پیشرفته برای تضمین بالاترین کیفیت تعمیرات.</p>
+        <section id="skills" class="py-20 lg:py-28">
+            <div class="max-w-7xl mx-auto px-5 sm:px-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6 reveal">
+                    <div>
+                        <span class="text-xs uppercase tracking-[0.2em] text-copper block mb-3" data-i18n="skills_kicker">01 / EXPERTISE</span>
+                        <h2 class="editorial-heading text-3xl sm:text-4xl lg:text-5xl font-bold text-white" data-i18n="skills_title">مهارت‌های فنی</h2>
+                    </div>
+                    <p class="text-zinc-400 font-light max-w-md text-sm sm:text-base" data-i18n="skills_desc">
+                        ترکیب دانش عمیق الکترونیک با تجهیزات میکروسکوپی و ابزارهای استاندارد برای احیای دقیق دستگاه شما.
+                    </p>
                 </div>
-                
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                     <!-- Skill 1 -->
-                    <div class="glass p-8 rounded-2xl hover:border-tech-glow transition-colors group">
-                        <div class="w-14 h-14 bg-slate-800 rounded-xl flex items-center justify-center mb-6 text-tech-accent group-hover:text-tech-glow group-hover:scale-110 transition-transform">
-                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path></svg>
+                    <div class="luxe-card spotlight-card p-8 sm:p-10 rounded-[2px] reveal reveal-delay-1">
+                        <div class="flex justify-between items-start mb-8">
+                            <div class="w-12 h-12 border border-copper/30 flex items-center justify-center text-copper">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path></svg>
+                            </div>
+                            <span class="text-xs font-mono text-zinc-600">01</span>
                         </div>
-                        <h3 class="text-xl font-bold mb-3" data-i18n="skill_1_title">میکروسولدری پیشرفته</h3>
-                        <p class="text-slate-400 leading-relaxed" data-i18n="skill_1_desc">تعمیرات دقیق روی برد، تعویض آی‌سی‌ها و ترمیم مسیرهای قطع شده با میکروسکوپ و تجهیزات لیزری.</p>
+                        <h3 class="text-xl font-semibold text-white mb-3" data-i18n="skill_1_title">میکروسولدری پیشرفته</h3>
+                        <p class="text-zinc-400 text-sm font-light leading-relaxed" data-i18n="skill_1_desc">تعمیرات دقیق روی برد، تعویض آی‌سی‌ها و ترمیم مسیرهای قطع‌شده زیر میکروسکوپ با تجهیزات استاندارد.</p>
                     </div>
+
                     <!-- Skill 2 -->
-                    <div class="glass p-8 rounded-2xl hover:border-tech-glow transition-colors group">
-                        <div class="w-14 h-14 bg-slate-800 rounded-xl flex items-center justify-center mb-6 text-tech-accent group-hover:text-tech-glow group-hover:scale-110 transition-transform">
-                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"></path></svg>
+                    <div class="luxe-card spotlight-card p-8 sm:p-10 rounded-[2px] reveal reveal-delay-2">
+                        <div class="flex justify-between items-start mb-8">
+                            <div class="w-12 h-12 border border-copper/30 flex items-center justify-center text-copper">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"></path></svg>
+                            </div>
+                            <span class="text-xs font-mono text-zinc-600">02</span>
                         </div>
-                        <h3 class="text-xl font-bold mb-3" data-i18n="skill_2_title">عیب‌یابی سخت‌افزاری</h3>
-                        <p class="text-slate-400 leading-relaxed" data-i18n="skill_2_desc">تشخیص سریع و دقیق مشکلات پیچیده سخت‌افزاری شامل مدارهای شارژ، آنتن و پردازنده.</p>
+                        <h3 class="text-xl font-semibold text-white mb-3" data-i18n="skill_2_title">عیب‌یابی سخت‌افزاری</h3>
+                        <p class="text-zinc-400 text-sm font-light leading-relaxed" data-i18n="skill_2_desc">تشخیص سریع و بدون خطای مشکلات پیچیده شامل مدارهای تغذیه، شارژ، آنتن‌دهی و پردازنده اصلی.</p>
                     </div>
+
                     <!-- Skill 3 -->
-                    <div class="glass p-8 rounded-2xl hover:border-tech-glow transition-colors group">
-                        <div class="w-14 h-14 bg-slate-800 rounded-xl flex items-center justify-center mb-6 text-tech-accent group-hover:text-tech-glow group-hover:scale-110 transition-transform">
-                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
+                    <div class="luxe-card spotlight-card p-8 sm:p-10 rounded-[2px] reveal reveal-delay-3">
+                        <div class="flex justify-between items-start mb-8">
+                            <div class="w-12 h-12 border border-copper/30 flex items-center justify-center text-copper">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
+                            </div>
+                            <span class="text-xs font-mono text-zinc-600">03</span>
                         </div>
-                        <h3 class="text-xl font-bold mb-3" data-i18n="skill_3_title">مشکلات نرم‌افزاری</h3>
-                        <p class="text-slate-400 leading-relaxed" data-i18n="skill_3_desc">فلش، آنبریک، حذف قفل حساب کاربری، ریکاوری اطلاعات و آپدیت سیستم‌عامل با باکس‌های تخصصی.</p>
+                        <h3 class="text-xl font-semibold text-white mb-3" data-i18n="skill_3_title">تخصص نرم‌افزاری</h3>
+                        <p class="text-zinc-400 text-sm font-light leading-relaxed" data-i18n="skill_3_desc">فلش تخصصی، آنبریک، رفع خطاهای سیستم‌عامل، بازیابی اطلاعات و سرویس با باکس‌های حرفه‌ای.</p>
                     </div>
                 </div>
             </div>
         </section>
 
         <!-- 4. Services Section -->
-        <section id="services" class="py-20">
-            <div class="container mx-auto px-4">
-                <div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
+        <section id="services" class="py-20 lg:py-28 bg-obsidian-800/35 border-y border-white/5">
+            <div class="max-w-7xl mx-auto px-5 sm:px-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6 reveal">
                     <div>
-                        <h2 class="text-3xl md:text-4xl font-bold text-tech-glow mb-4" data-i18n="services_title">خدمات اصلی</h2>
-                        <p class="text-slate-400" data-i18n="services_desc">راه حل‌های جامع برای تمامی مشکلات تلفن همراه شما.</p>
+                        <span class="text-xs uppercase tracking-[0.2em] text-copper block mb-3" data-i18n="services_kicker">02 / SERVICES</span>
+                        <h2 class="editorial-heading text-3xl sm:text-4xl lg:text-5xl font-bold text-white" data-i18n="services_title">خدمات اصلی</h2>
                     </div>
+                    <p class="text-zinc-400 font-light max-w-md text-sm sm:text-base" data-i18n="services_desc">راه‌حل‌های دقیق و استاندارد برای رایج‌ترین تا پیچیده‌ترین آسیب‌های گوشی هوشمند.</p>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                    <!-- S1 -->
-                    <div class="bg-slate-800 rounded-2xl overflow-hidden shadow-lg border border-slate-700 hover:border-tech-glow/50 transition-all hover:-translate-y-1">
-                        <img src="https://placehold.co/400x250/1e293b/38bdf8?text=Screen+Fix" alt="Screen Replacement" class="w-full h-48 object-cover">
-                        <div class="p-6">
-                            <h3 class="font-bold text-xl mb-2" data-i18n="srv_1_title">تعویض ال‌سی‌دی</h3>
-                            <p class="text-slate-400 text-sm" data-i18n="srv_1_desc">تعویض نمایشگرهای شکسته و آسیب‌دیده با قطعات اورجینال و گارانتی اصالت.</p>
+                    <!-- Service 1 -->
+                    <article class="luxe-card group overflow-hidden rounded-[2px] reveal reveal-delay-1">
+                        <div class="h-48 overflow-hidden bg-obsidian-900 relative">
+                            <img src="https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?auto=format&fit=crop&w=600&q=80" alt="Screen Replacement" class="w-full h-full object-cover mono-img">
+                            <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950/90 via-transparent to-transparent"></div>
                         </div>
-                    </div>
-                    <!-- S2 -->
-                    <div class="bg-slate-800 rounded-2xl overflow-hidden shadow-lg border border-slate-700 hover:border-tech-glow/50 transition-all hover:-translate-y-1">
-                        <img src="https://placehold.co/400x250/1e293b/38bdf8?text=Battery+Fix" alt="Battery Swap" class="w-full h-48 object-cover">
                         <div class="p-6">
-                            <h3 class="font-bold text-xl mb-2" data-i18n="srv_2_title">تعویض باتری</h3>
-                            <p class="text-slate-400 text-sm" data-i18n="srv_2_desc">رفع مشکل تخلیه سریع شارژ و خاموشی با جایگزینی باتری‌های اصلی و تقویت‌شده.</p>
+                            <h3 class="font-semibold text-lg text-white mb-2 group-hover:text-copper transition-colors" data-i18n="srv_1_title">تعویض ال‌سی‌دی</h3>
+                            <p class="text-zinc-400 text-sm font-light leading-relaxed" data-i18n="srv_1_desc">تعویض نمایشگرهای شکسته با قطعات اورجینال، چسب ضدآب فابریک و حفظ کیفیت رنگ.</p>
                         </div>
-                    </div>
-                    <!-- S3 -->
-                    <div class="bg-slate-800 rounded-2xl overflow-hidden shadow-lg border border-slate-700 hover:border-tech-glow/50 transition-all hover:-translate-y-1">
-                        <img src="https://placehold.co/400x250/1e293b/38bdf8?text=Water+Damage" alt="Water Damage Repair" class="w-full h-48 object-cover">
+                    </article>
+
+                    <!-- Service 2 -->
+                    <article class="luxe-card group overflow-hidden rounded-[2px] reveal reveal-delay-2">
+                        <div class="h-48 overflow-hidden bg-obsidian-900 relative">
+                            <img src="https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?auto=format&fit=crop&w=600&q=80" alt="Battery Replacement" class="w-full h-full object-cover mono-img">
+                            <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950/90 via-transparent to-transparent"></div>
+                        </div>
                         <div class="p-6">
-                            <h3 class="font-bold text-xl mb-2" data-i18n="srv_3_title">سرویس آب‌خوردگی</h3>
-                            <p class="text-slate-400 text-sm" data-i18n="srv_3_desc">شستشوی مدار با اولتراسونیک و احیای بردهای آسیب‌دیده بر اثر مایعات.</p>
+                            <h3 class="font-semibold text-lg text-white mb-2 group-hover:text-copper transition-colors" data-i18n="srv_2_title">تعویض باتری</h3>
+                            <p class="text-zinc-400 text-sm font-light leading-relaxed" data-i18n="srv_2_desc">رفع مشکل تخلیه سریع شارژ و خاموشی ناگهانی با باتری‌های اصلی و دارای تاریخ تولید جدید.</p>
                         </div>
-                    </div>
-                    <!-- S4 -->
-                    <div class="bg-slate-800 rounded-2xl overflow-hidden shadow-lg border border-slate-700 hover:border-tech-glow/50 transition-all hover:-translate-y-1">
-                        <img src="https://placehold.co/400x250/1e293b/38bdf8?text=Logic+Board" alt="Logic Board Repair" class="w-full h-48 object-cover">
+                    </article>
+
+                    <!-- Service 3 -->
+                    <article class="luxe-card group overflow-hidden rounded-[2px] reveal reveal-delay-3">
+                        <div class="h-48 overflow-hidden bg-obsidian-900 relative">
+                            <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=80" alt="Water Damage Repair" class="w-full h-full object-cover mono-img">
+                            <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950/90 via-transparent to-transparent"></div>
+                        </div>
                         <div class="p-6">
-                            <h3 class="font-bold text-xl mb-2" data-i18n="srv_4_title">تعمیر برد اصلی</h3>
-                            <p class="text-slate-400 text-sm" data-i18n="srv_4_desc">تعمیر مشکلات پیچیده مثل بیس‌باند، آی‌سی شارژ، مدار صوت و وای‌فای.</p>
+                            <h3 class="font-semibold text-lg text-white mb-2 group-hover:text-copper transition-colors" data-i18n="srv_3_title">سرویس آب‌خوردگی</h3>
+                            <p class="text-zinc-400 text-sm font-light leading-relaxed" data-i18n="srv_3_desc">شستشوی التراسونیک، سولفات‌زدایی اصولی و احیای بردهای آسیب‌دیده بر اثر نفوذ مایعات.</p>
                         </div>
-                    </div>
+                    </article>
+
+                    <!-- Service 4 -->
+                    <article class="luxe-card group overflow-hidden rounded-[2px] reveal reveal-delay-4">
+                        <div class="h-48 overflow-hidden bg-obsidian-900 relative">
+                            <img src="https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?auto=format&fit=crop&w=600&q=80" alt="Logic Board Repair" class="w-full h-full object-cover mono-img">
+                            <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950/90 via-transparent to-transparent"></div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-semibold text-lg text-white mb-2 group-hover:text-copper transition-colors" data-i18n="srv_4_title">تعمیر برد اصلی</h3>
+                            <p class="text-zinc-400 text-sm font-light leading-relaxed" data-i18n="srv_4_desc">تعمیر تخصصی مدارهای بیس‌باند، آی‌سی شارژ، مدار صدا، وای‌فای و ریبال پردازنده.</p>
+                        </div>
+                    </article>
                 </div>
             </div>
         </section>
 
         <!-- 5. Products Section -->
-        <section id="products" class="py-20 bg-slate-900 border-t border-slate-800">
-            <div class="container mx-auto px-4 text-center">
-                <h2 class="text-3xl md:text-4xl font-bold text-tech-glow mb-4" data-i18n="prod_title">فروشگاه قطعات و دستگاه‌ها</h2>
-                <p class="text-slate-400 max-w-2xl mx-auto mb-12" data-i18n="prod_desc">خرید گوشی‌های ریفربیش شده (اورهال شده) با ضمانت، و لوازم جانبی اصلی.</p>
+        <section id="products" class="py-20 lg:py-28">
+            <div class="max-w-7xl mx-auto px-5 sm:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                    <span class="text-xs uppercase tracking-[0.2em] text-copper block mb-3" data-i18n="prod_kicker">03 / CURATED STORE</span>
+                    <h2 class="editorial-heading text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-4" data-i18n="prod_title">فروشگاه قطعات و دستگاه‌ها</h2>
+                    <p class="text-zinc-400 font-light text-sm sm:text-base" data-i18n="prod_desc">گوشی‌های کارکرده تست‌شده در آزمایشگاه با مهلت تست و لوازم جانبی کاملاً اورجینال.</p>
+                </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
-                    <!-- Prod 1 -->
-                    <div class="glass p-6 rounded-2xl border border-slate-700 flex flex-col items-center">
-                        <img src="https://placehold.co/300x300/1e293b/38bdf8?text=Refurbished+Phone" alt="Refurbished Phones" class="w-full h-56 object-cover rounded-xl mb-4">
-                        <h3 class="text-xl font-bold mb-2" data-i18n="prod_1_title">گوشی‌های کارکرده تضمینی</h3>
-                        <p class="text-slate-400 text-sm mb-4" data-i18n="prod_1_desc">دستگاه‌های تست شده با قطعات اورجینال به همراه مهلت تست.</p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Product 1 -->
+                    <div class="luxe-card group p-6 rounded-[2px] flex flex-col reveal reveal-delay-1">
+                        <div class="overflow-hidden aspect-[4/3] mb-6 bg-obsidian-900">
+                            <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=600&q=80" alt="Refurbished Phones" class="w-full h-full object-cover mono-img">
+                        </div>
+                        <h3 class="text-lg font-semibold text-white mb-2" data-i18n="prod_1_title">گوشی‌های کارکرده تضمینی</h3>
+                        <p class="text-zinc-400 text-sm font-light leading-relaxed flex-grow" data-i18n="prod_1_desc">دستگاه‌های کارشناسی‌شده از نظر سلامت برد و باتری به همراه فاکتور و مهلت تست.</p>
+                        <a href="#contact" class="mt-6 inline-flex items-center gap-2 text-xs uppercase tracking-widest text-copper hover:text-copper-light transition-colors">
+                            <span data-i18n="prod_cta">استعلام موجودی</span>
+                            <span aria-hidden="true">→</span>
+                        </a>
                     </div>
-                    <!-- Prod 2 -->
-                    <div class="glass p-6 rounded-2xl border border-slate-700 flex flex-col items-center">
-                        <img src="https://placehold.co/300x300/1e293b/38bdf8?text=Chargers+%26+Cables" alt="Accessories" class="w-full h-56 object-cover rounded-xl mb-4">
-                        <h3 class="text-xl font-bold mb-2" data-i18n="prod_2_title">شارژر و کابل اورجینال</h3>
-                        <p class="text-slate-400 text-sm mb-4" data-i18n="prod_2_desc">حفظ سلامت باتری با استفاده از تجهیزات شارژ استاندارد برندهای معتبر.</p>
+
+                    <!-- Product 2 -->
+                    <div class="luxe-card group p-6 rounded-[2px] flex flex-col reveal reveal-delay-2">
+                        <div class="overflow-hidden aspect-[4/3] mb-6 bg-obsidian-900">
+                            <img src="https://images.unsplash.com/photo-1583863788434-e58a36330cf0?auto=format&fit=crop&w=600&q=80" alt="Original Chargers" class="w-full h-full object-cover mono-img">
+                        </div>
+                        <h3 class="text-lg font-semibold text-white mb-2" data-i18n="prod_2_title">شارژر و کابل اورجینال</h3>
+                        <p class="text-zinc-400 text-sm font-light leading-relaxed flex-grow" data-i18n="prod_2_desc">محافظت از آی‌سی شارژ و عمر باتری با آداپتورها و کابل‌های استاندارد و اصلی.</p>
+                        <a href="#contact" class="mt-6 inline-flex items-center gap-2 text-xs uppercase tracking-widest text-copper hover:text-copper-light transition-colors">
+                            <span data-i18n="prod_cta">استعلام موجودی</span>
+                            <span aria-hidden="true">→</span>
+                        </a>
                     </div>
-                    <!-- Prod 3 -->
-                    <div class="glass p-6 rounded-2xl border border-slate-700 flex flex-col items-center">
-                        <img src="https://placehold.co/300x300/1e293b/38bdf8?text=Protection" alt="Screen Protectors" class="w-full h-56 object-cover rounded-xl mb-4">
-                        <h3 class="text-xl font-bold mb-2" data-i18n="prod_3_title">گلس و قاب محافظ</h3>
-                        <p class="text-slate-400 text-sm mb-4" data-i18n="prod_3_desc">بالاترین سطح مقاومت در برابر ضربه برای محافظت از سرمایه شما.</p>
+
+                    <!-- Product 3 -->
+                    <div class="luxe-card group p-6 rounded-[2px] flex flex-col reveal reveal-delay-3">
+                        <div class="overflow-hidden aspect-[4/3] mb-6 bg-obsidian-900">
+                            <img src="https://images.unsplash.com/photo-1601784551446-20c9e07cdbdb?auto=format&fit=crop&w=600&q=80" alt="Screen Protectors" class="w-full h-full object-cover mono-img">
+                        </div>
+                        <h3 class="text-lg font-semibold text-white mb-2" data-i18n="prod_3_title">گلس و قاب محافظ</h3>
+                        <p class="text-zinc-400 text-sm font-light leading-relaxed flex-grow" data-i18n="prod_3_desc">محافظ‌های صفحه ضدضربه و قاب‌های استاندارد برای حفاظت حداکثری از نمایشگر و شاسی.</p>
+                        <a href="#contact" class="mt-6 inline-flex items-center gap-2 text-xs uppercase tracking-widest text-copper hover:text-copper-light transition-colors">
+                            <span data-i18n="prod_cta">استعلام موجودی</span>
+                            <span aria-hidden="true">→</span>
+                        </a>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- 6. Portfolio / Gallery Section -->
-        <section id="portfolio" class="py-20 bg-slate-800/40 border-y border-slate-800">
-            <div class="container mx-auto px-4">
-                 <div class="text-center mb-12">
-                    <h2 class="text-3xl md:text-4xl font-bold text-tech-glow mb-4" data-i18n="port_title">نمونه کارهای انجام شده</h2>
-                    <p class="text-slate-400" data-i18n="port_desc">گزارش تصویری از تعمیرات پیچیده و موفقیت‌آمیز.</p>
+        <!-- 6. Portfolio Section -->
+        <section id="portfolio" class="py-20 lg:py-28 bg-obsidian-800/35 border-y border-white/5">
+            <div class="max-w-7xl mx-auto px-5 sm:px-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6 reveal">
+                    <div>
+                        <span class="text-xs uppercase tracking-[0.2em] text-copper block mb-3" data-i18n="port_kicker">04 / CASE STUDIES</span>
+                        <h2 class="editorial-heading text-3xl sm:text-4xl lg:text-5xl font-bold text-white" data-i18n="port_title">نمونه‌کارهای انجام‌شده</h2>
+                    </div>
+                    <p class="text-zinc-400 font-light max-w-md text-sm sm:text-base" data-i18n="port_desc">گزارش تصویری از تعمیرات حساس و موفقیت‌آمیز در آزمایشگاه روپیا فیکس.</p>
                 </div>
-                
-                <!-- Masonry-like Grid -->
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    <div class="relative group rounded-xl overflow-hidden">
-                        <img src="https://placehold.co/500x400/1e293b/38bdf8?text=Micro-soldering" alt="Micro soldering repair" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
-                        <div class="absolute inset-0 bg-slate-900/80 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-center items-center p-4 text-center">
-                            <h4 class="text-xl font-bold text-white mb-2" data-i18n="port_item1_title">ترمیم متالیزه برد</h4>
-                            <p class="text-tech-glow text-sm" data-i18n="port_item1_desc">تعمیر پایه‌های کنده‌شده پردازنده (CPU)</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Case 1 -->
+                    <div class="group relative overflow-hidden aspect-[4/3] border border-white/10 bg-obsidian-900 reveal reveal-delay-1">
+                        <img src="https://images.unsplash.com/photo-1555664424-778a1e5e1b48?auto=format&fit=crop&w=700&q=80" alt="Board Trace Restoration" class="w-full h-full object-cover mono-img">
+                        <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950 via-obsidian-950/50 to-transparent opacity-90 transition-opacity duration-500"></div>
+                        <div class="absolute inset-x-0 bottom-0 p-6 transform translate-y-1 group-hover:translate-y-0 transition-transform duration-500">
+                            <span class="text-[11px] font-mono text-copper uppercase tracking-widest">CASE 01</span>
+                            <h3 class="text-xl font-semibold text-white mt-1" data-i18n="port_item1_title">ترمیم متالیزه برد</h3>
+                            <p class="text-zinc-400 text-xs sm:text-sm font-light mt-1.5" data-i18n="port_item1_desc">بازسازی پایه‌های کنده‌شده زیر پردازنده (CPU) با سیم‌کشی میکروسکوپی</p>
                         </div>
                     </div>
-                    <div class="relative group rounded-xl overflow-hidden">
-                        <img src="https://placehold.co/500x400/0f172a/06b6d4?text=Screen+Glass" alt="Screen glass replacement" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
-                        <div class="absolute inset-0 bg-slate-900/80 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-center items-center p-4 text-center">
-                            <h4 class="text-xl font-bold text-white mb-2" data-i18n="port_item2_title">تعویض گلس فنی</h4>
-                            <p class="text-tech-glow text-sm" data-i18n="port_item2_desc">حفظ ال‌سی‌دی فابریک، تنها با تعویض شیشه رویی</p>
+
+                    <!-- Case 2 -->
+                    <div class="group relative overflow-hidden aspect-[4/3] border border-white/10 bg-obsidian-900 reveal reveal-delay-2">
+                        <img src="https://images.unsplash.com/photo-1605236453806-6ff36851218e?auto=format&fit=crop&w=700&q=80" alt="Technical Glass Swap" class="w-full h-full object-cover mono-img">
+                        <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950 via-obsidian-950/50 to-transparent opacity-90 transition-opacity duration-500"></div>
+                        <div class="absolute inset-x-0 bottom-0 p-6 transform translate-y-1 group-hover:translate-y-0 transition-transform duration-500">
+                            <span class="text-[11px] font-mono text-copper uppercase tracking-widest">CASE 02</span>
+                            <h3 class="text-xl font-semibold text-white mt-1" data-i18n="port_item2_title">تعویض گلس فنی</h3>
+                            <p class="text-zinc-400 text-xs sm:text-sm font-light mt-1.5" data-i18n="port_item2_desc">حفظ ال‌سی‌دی فابریک دستگاه تنها با تعویض لایه شیشه رویی با دستگاه لمینت</p>
                         </div>
                     </div>
-                    <div class="relative group rounded-xl overflow-hidden md:col-span-2 lg:col-span-1">
-                        <img src="https://placehold.co/500x400/1e293b/38bdf8?text=Water+Damage+Fix" alt="Water damage restoration" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
-                        <div class="absolute inset-0 bg-slate-900/80 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-center items-center p-4 text-center">
-                            <h4 class="text-xl font-bold text-white mb-2" data-i18n="port_item3_title">احیای گوشی آب‌خورده</h4>
-                            <p class="text-tech-glow text-sm" data-i18n="port_item3_desc">رفع اتصالی کامل مدار تغذیه بر اثر افتادن در آب</p>
+
+                    <!-- Case 3 -->
+                    <div class="group relative overflow-hidden aspect-[4/3] border border-white/10 bg-obsidian-900 reveal reveal-delay-3">
+                        <img src="https://images.unsplash.com/photo-1588508065123-287b28e013da?auto=format&fit=crop&w=700&q=80" alt="Water Damage Revival" class="w-full h-full object-cover mono-img">
+                        <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950 via-obsidian-950/50 to-transparent opacity-90 transition-opacity duration-500"></div>
+                        <div class="absolute inset-x-0 bottom-0 p-6 transform translate-y-1 group-hover:translate-y-0 transition-transform duration-500">
+                            <span class="text-[11px] font-mono text-copper uppercase tracking-widest">CASE 03</span>
+                            <h3 class="text-xl font-semibold text-white mt-1" data-i18n="port_item3_title">احیای گوشی آب‌خورده</h3>
+                            <p class="text-zinc-400 text-xs sm:text-sm font-light mt-1.5" data-i18n="port_item3_desc">رفع اتصالی کامل در ریل تغذیه اصلی و بازیابی کامل اطلاعات مشتری</p>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- 7. Contact Section -->
-        <section id="contact" class="py-20 relative">
-            <!-- Background Decoration -->
-            <div class="absolute inset-0 z-0 opacity-10" style="background-image: radial-gradient(#38bdf8 1px, transparent 1px); background-size: 24px 24px;"></div>
-            
-            <div class="container mx-auto px-4 relative z-10">
-                <div class="max-w-5xl mx-auto glass rounded-3xl p-8 md:p-12 border border-slate-700 shadow-2xl">
-                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
-                        <!-- Contact Info -->
-                        <div>
-                            <h2 class="text-3xl font-bold text-tech-glow mb-6" data-i18n="contact_title">ارتباط با من</h2>
-                            <p class="text-slate-300 mb-8" data-i18n="contact_desc">برای مشاوره رایگان، استعلام قیمت یا رزرو نوبت تعمیر با من در تماس باشید.</p>
-                            
-                            <div class="space-y-6">
+        <!-- 7. Contact Section (Directly Inspired by Reference Minimalist Form Screens) -->
+        <section id="contact" class="py-20 lg:py-32 relative">
+            <div class="max-w-6xl mx-auto px-5 sm:px-8">
+                <div class="luxe-card p-8 sm:p-12 lg:p-16 rounded-[2px] reveal">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+
+                        <!-- Left / Contact Details -->
+                        <div class="lg:col-span-5 space-y-8">
+                            <div>
+                                <span class="text-xs uppercase tracking-[0.2em] text-copper block mb-3" data-i18n="contact_kicker">05 / CONTACT</span>
+                                <h2 class="editorial-heading text-3xl sm:text-4xl font-bold text-white mb-4" data-i18n="contact_title">ارتباط و رزرو نوبت</h2>
+                                <p class="text-zinc-400 text-sm font-light leading-relaxed" data-i18n="contact_desc">برای مشاوره عیب‌یابی، استعلام حدود هزینه یا هماهنگی ارسال دستگاه در تماس باشید.</p>
+                            </div>
+
+                            <div class="space-y-6 pt-4 border-t border-white/10">
+                                <!-- Address -->
                                 <div class="flex items-start gap-4">
-                                    <div class="bg-slate-800 p-3 rounded-lg text-tech-accent">
-                                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                                    <div class="w-10 h-10 shrink-0 border border-white/10 flex items-center justify-center text-copper">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
                                     </div>
                                     <div>
-                                        <h4 class="text-lg font-bold" data-i18n="contact_loc_title">آدرس کارگاه</h4>
-                                        <p class="text-slate-400" data-i18n="contact_loc_desc">شاهین شهر، خیابان جمهوری، پاساژ علاءالدین، طبقه...</p>
+                                        <h4 class="text-xs uppercase tracking-widest text-zinc-500 mb-1" data-i18n="contact_loc_title">آدرس کارگاه</h4>
+                                        <p class="text-sm text-zinc-200 font-light" data-i18n="contact_loc_desc">شاهین‌شهر، خیابان جمهوری، پاساژ علاءالدین</p>
                                     </div>
                                 </div>
+
+                                <!-- Phone -->
                                 <div class="flex items-start gap-4">
-                                    <div class="bg-slate-800 p-3 rounded-lg text-tech-accent">
-                                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+                                    <div class="w-10 h-10 shrink-0 border border-white/10 flex items-center justify-center text-copper">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
                                     </div>
                                     <div>
-                                        <h4 class="text-lg font-bold" data-i18n="contact_phone_title">تلفن تماس</h4>
-                                        <p class="text-slate-400 dir-ltr text-start"><a href="tel:+9399496482">+9399496482</a></p>
+                                        <h4 class="text-xs uppercase tracking-widest text-zinc-500 mb-1" data-i18n="contact_phone_title">تلفن تماس</h4>
+                                        <a href="tel:+989399496482" dir="ltr" class="inline-block text-sm text-zinc-200 hover:text-copper transition-colors font-light tracking-wider">+98 939 949 6482</a>
                                     </div>
                                 </div>
+
+                                <!-- Email -->
                                 <div class="flex items-start gap-4">
-                                    <div class="bg-slate-800 p-3 rounded-lg text-tech-accent">
-                                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                                    <div class="w-10 h-10 shrink-0 border border-white/10 flex items-center justify-center text-copper">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
                                     </div>
                                     <div>
-                                        <h4 class="text-lg font-bold" data-i18n="contact_email_title">ایمیل</h4>
-                                        <p class="text-slate-400"><a href="mailto:ropya@gmail.com">ropya@gmail.com</a></p>
+                                        <h4 class="text-xs uppercase tracking-widest text-zinc-500 mb-1" data-i18n="contact_email_title">ایمیل</h4>
+                                        <a href="mailto:ropya@gmail.com" class="text-sm text-zinc-200 hover:text-copper transition-colors font-light">ropya@gmail.com</a>
                                     </div>
                                 </div>
                             </div>
                         </div>
-                        
-                        <!-- Contact Form (Static) -->
-                        <form onsubmit="handleFormSubmit(event)" class="space-y-4">
-                            <div>
-                                <label class="block text-sm font-medium mb-1" data-i18n="form_name">نام و نام خانوادگی</label>
-                                <input type="text" required class="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-tech-glow transition-colors" data-i18n-placeholder="form_name_ph" placeholder="مثال: علی حسینی">
-                            </div>
-                            <div>
-                                <label class="block text-sm font-medium mb-1" data-i18n="form_phone">شماره تماس</label>
-                                <input type="tel" required class="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-tech-glow transition-colors dir-ltr text-start" placeholder="0912...">
-                            </div>
-                            <div>
-                                <label class="block text-sm font-medium mb-1" data-i18n="form_msg">شرح مشکل دستگاه</label>
-                                <textarea required rows="4" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-tech-glow transition-colors resize-none" data-i18n-placeholder="form_msg_ph" placeholder="مدل گوشی و مشکل آن را بنویسید..."></textarea>
-                            </div>
-                            <button type="submit" class="w-full bg-tech-glow hover:bg-cyan-400 text-tech-900 font-bold text-lg py-3 rounded-lg shadow-neon transition-all" data-i18n="form_submit">ارسال پیام</button>
-                            <!-- Message Success Placeholder -->
-                            <p id="form-status" class="hidden text-green-400 text-center text-sm mt-2" data-i18n="form_success">پیام شما با موفقیت دریافت شد.</p>
-                        </form>
+
+                        <!-- Right / Minimalist Luxury Form -->
+                        <div class="lg:col-span-7">
+                            <form id="repair-form" onsubmit="handleFormSubmit(event)" class="space-y-7">
+                                <div>
+                                    <label class="block text-xs uppercase tracking-widest text-zinc-400 mb-1" data-i18n="form_name">نام و نام خانوادگی</label>
+                                    <input type="text" name="name" required class="luxe-input" data-i18n-placeholder="form_name_ph" placeholder="مثال: علی حسینی">
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs uppercase tracking-widest text-zinc-400 mb-1" data-i18n="form_phone">شماره تماس</label>
+                                    <input type="tel" name="phone" required dir="ltr" class="luxe-input text-start" placeholder="0939 000 0000">
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs uppercase tracking-widest text-zinc-400 mb-1" data-i18n="form_msg">مدل گوشی و شرح مشکل</label>
+                                    <textarea name="message" required rows="3" class="luxe-input resize-none" data-i18n-placeholder="form_msg_ph" placeholder="مثال: آیفون ۱۳ پرو - مشکل خاموشی ناگهانی پس از آب‌خوردگی"></textarea>
+                                </div>
+
+                                <div class="pt-3 space-y-4">
+                                    <button type="submit" class="btn-copper w-full py-4 text-xs sm:text-sm uppercase tracking-widest rounded-[2px]" data-i18n="form_submit">
+                                        ارسال درخواست تعمیر
+                                    </button>
+
+                                    <div class="flex items-center gap-4 text-xs text-zinc-600 uppercase">
+                                        <span class="h-px flex-grow bg-white/10"></span>
+                                        <span data-i18n="form_or">یا</span>
+                                        <span class="h-px flex-grow bg-white/10"></span>
+                                    </div>
+
+                                    <!-- Direct Call / Messaging Ghost Action (Matching Reference Secondary Buttons) -->
+                                    <a href="tel:+989399496482" class="btn-outline-copper block w-full py-3.5 text-center text-xs uppercase tracking-widest rounded-[2px]" data-i18n="form_direct_call">
+                                        تماس مستقیم با تکنسین
+                                    </a>
+                                </div>
+
+                                <p id="form-status" class="hidden text-copper text-center text-sm pt-2 font-light" data-i18n="form_success">
+                                    درخواست شما ثبت شد. در کوتاه‌ترین زمان با شما تماس گرفته می‌شود.
+                                </p>
+                            </form>
+                        </div>
+
                     </div>
                 </div>
             </div>
@@ -361,192 +735,212 @@
     </main>
 
     <!-- 8. Footer -->
-    <footer class="bg-slate-900 border-t border-slate-800 py-8 mt-auto">
-        <div class="container mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-4">
-            <div class="flex items-center gap-2 text-xl font-bold text-slate-400">
-                <svg class="w-6 h-6 text-tech-glow" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
-                <span data-i18n="nav_logo">FixPro</span>
+    <footer class="border-t border-white/10 bg-obsidian-950 py-10">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="text-sm tracking-widest uppercase flex items-baseline gap-1">
+                <strong class="font-bold text-white" data-i18n="brand_part1">روپیا</strong>
+                <span class="font-extralight text-zinc-500" data-i18n="brand_part2">فیکس</span>
             </div>
-            <p class="text-slate-500 text-sm text-center md:text-start" data-i18n="footer_copy">
-                &copy; ۲۰۲۴ تمامی حقوق برای پورتفولیو تکنسین موبایل محفوظ است.
+
+            <p class="text-zinc-500 text-xs font-light text-center" data-i18n="footer_copy">
+                &copy; ۲۰۲۵ روپیا فیکس — تمامی حقوق محفوظ است.
             </p>
-            <div class="flex gap-4">
-                <!-- Social Icons -->
-                <a href="#" class="text-slate-400 hover:text-tech-glow transition-colors">
-                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+
+            <div class="flex items-center gap-5">
+                <a href="#" aria-label="Instagram" class="text-zinc-500 hover:text-copper transition-colors duration-300">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
                 </a>
-                <a href="#" class="text-slate-400 hover:text-tech-glow transition-colors">
-                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/></svg>
+                <a href="#" aria-label="Telegram" class="text-zinc-500 hover:text-copper transition-colors duration-300">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
                 </a>
             </div>
         </div>
     </footer>
 
-    <!-- Multilingual JavaScript Dictionary and Logic -->
+    <!-- Scripts: i18n, Scroll Reveal, Navbar & Pointer Spotlight -->
     <script>
-        // Dictionary for English and Persian translations
         const dict = {
             en: {
-                page_title: "Expert Mobile Repair | Portfolio",
-                nav_logo: "FixPro",
+                page_title: "RopyaFix | Precision Mobile Repair Lab",
+                brand_part1: "ROPYA",
+                brand_part2: "FIX",
                 nav_home: "Home",
-                nav_skills: "Skills",
+                nav_skills: "Expertise",
                 nav_services: "Services",
-                nav_products: "Products",
-                nav_portfolio: "Portfolio",
+                nav_products: "Store",
+                nav_portfolio: "Case Studies",
                 nav_contact: "Contact",
-                hero_h1_sub: "Professional Technician",
+                hero_eyebrow: "Precision Hardware & Micro-Soldering Lab",
+                hero_h1_sub: "Microscopic Precision.",
                 hero_h1: "Expert Mobile Repair",
-                hero_desc: "Fast, precise, and guaranteed repair services for all major smartphone brands' hardware and software issues using state-of-the-art equipment.",
+                hero_desc: "Component-level diagnostics, complex logic board restoration, and genuine part replacements for flagship smartphones—fast, transparent, and backed by warranty.",
                 hero_btn_book: "Book a Repair",
-                hero_btn_work: "View Portfolio",
-                skills_title: "Technical Skills",
-                skills_desc: "Advanced level expertise to guarantee the highest quality of repairs.",
-                skill_1_title: "Advanced Micro-soldering",
-                skill_1_desc: "Precision board repairs, IC replacement, and trace restoration using microscopes and laser tools.",
+                hero_btn_work: "View Case Studies",
+                stat_1: "Genuine Parts",
+                stat_2: "Express Turnaround",
+                stat_3: "Devices Restored",
+                hero_badge_top: "ROPYAFIX LAB",
+                hero_badge_sub: "Logic Board & Micro-Soldering",
+                skills_kicker: "01 / EXPERTISE",
+                skills_title: "Technical Craft",
+                skills_desc: "Deep electronics engineering paired with stereoscopic tools to restore devices others deem unrepairable.",
+                skill_1_title: "Advanced Micro-Soldering",
+                skill_1_desc: "Component-level board repairs, IC replacements, and trace reconstruction under high-magnification optics.",
                 skill_2_title: "Hardware Diagnostics",
-                skill_2_desc: "Fast and accurate diagnosis of complex hardware issues including charging circuits, antennas, and CPUs.",
-                skill_3_title: "Software Troubleshooting",
-                skill_3_desc: "Flashing, unbricking, FRP bypass, data recovery, and OS updates with specialized boxes.",
+                skill_2_desc: "Accurate root-cause isolation across power rails, charging circuits, baseband, and RF modules.",
+                skill_3_title: "Software Recovery",
+                skill_3_desc: "OS restoration, unbricking, firmware diagnostics, and secure data recovery using specialized hardware.",
+                services_kicker: "02 / SERVICES",
                 services_title: "Core Services",
-                services_desc: "Comprehensive solutions for all your mobile phone problems.",
-                srv_1_title: "Screen Replacement",
-                srv_1_desc: "Replacing cracked and damaged displays with original parts and authenticity guarantee.",
-                srv_2_title: "Battery Swap",
-                srv_2_desc: "Fixing rapid battery drain and unexpected shutdowns with genuine and enhanced batteries.",
-                srv_3_title: "Water Damage Repair",
-                srv_3_desc: "Ultrasonic circuit board cleaning and restoration of liquid-damaged logic boards.",
+                services_desc: "Standardized solutions for everyday damage and complex board failures.",
+                srv_1_title: "Display Replacement",
+                srv_1_desc: "Original-grade display swaps with factory waterproof sealing and True Tone calibration.",
+                srv_2_title: "Battery Service",
+                srv_2_desc: "Eliminate sudden shutdowns and rapid drain with fresh, genuine-capacity battery cells.",
+                srv_3_title: "Liquid Damage Revival",
+                srv_3_desc: "Ultrasonic board cleaning, corrosion removal, and short-circuit restoration after water exposure.",
                 srv_4_title: "Logic Board Repair",
-                srv_4_desc: "Repairing complex issues like baseband, charging ICs, audio circuits, and Wi-Fi modules.",
-                prod_title: "Parts & Devices Store",
-                prod_desc: "Buy guaranteed refurbished phones and original accessories.",
-                prod_1_title: "Guaranteed Used Phones",
-                prod_1_desc: "Fully tested devices with original parts and a trial period.",
-                prod_2_title: "Original Chargers & Cables",
-                prod_2_desc: "Preserve your battery health by using standard charging equipment from top brands.",
-                prod_3_title: "Screen Protectors & Cases",
-                prod_3_desc: "Highest level of impact resistance to protect your investment.",
-                port_title: "Repair Portfolio",
-                port_desc: "Visual report of complex and successful repair jobs.",
+                srv_4_desc: "Precision repair for audio ICs, charging controllers, Wi-Fi modules, and CPU reballing.",
+                prod_kicker: "03 / CURATED STORE",
+                prod_title: "Devices & Accessories",
+                prod_desc: "Lab-inspected pre-owned smartphones with warranty and authentic charging gear.",
+                prod_1_title: "Certified Pre-Owned",
+                prod_1_desc: "Fully audited devices checked for board integrity and battery health with a trial period.",
+                prod_2_title: "Original Power Gear",
+                prod_2_desc: "Protect your charging IC and battery longevity with verified authentic adapters and cables.",
+                prod_3_title: "Armor & Glass",
+                prod_3_desc: "High-impact screen protection and slim protective cases engineered for daily durability.",
+                prod_cta: "Check Availability",
+                port_kicker: "04 / CASE STUDIES",
+                port_title: "Selected Repairs",
+                port_desc: "A closer look at delicate board restorations completed at the RopyaFix lab.",
                 port_item1_title: "Board Trace Restoration",
-                port_item1_title: "Board Trace Restoration",
-                port_item1_desc: "Repairing torn CPU pads",
-                port_item2_title: "Technical Glass Swap",
-                port_item2_desc: "Preserving the original LCD by only replacing the top glass layer.",
-                port_item3_title: "Water Damage Revival",
-                port_item3_desc: "Fixing full short circuit on power rails after dropping in water.",
+                port_item1_desc: "Rebuilding torn CPU pads via microscopic jumper wiring.",
+                port_item2_title: "OEM Glass Refurbishing",
+                port_item2_desc: "Preserving the original OLED panel by laminating a new top glass.",
+                port_item3_title: "Liquid Short Revival",
+                port_item3_desc: "Clearing dead main power rail shorts and recovering client data.",
+                contact_kicker: "05 / CONTACT",
                 contact_title: "Get in Touch",
-                contact_desc: "Contact me for a free consultation, price quote, or to book a repair appointment.",
-                contact_loc_title: "Workshop Address",
-                contact_loc_desc: "Tehran, Jomhouri St, Alaeddin Mall, Floor...",
-                contact_phone_title: "Phone Number",
-                contact_email_title: "Email Address",
+                contact_desc: "Request a diagnostic consultation, price estimate, or schedule a drop-off.",
+                contact_loc_title: "Workshop",
+                contact_loc_desc: "Shahin Shahr, Jomhouri St, Alaeddin Mall",
+                contact_phone_title: "Direct Line",
+                contact_email_title: "Email",
                 form_name: "Full Name",
-                form_name_ph: "e.g. John Doe",
+                form_name_ph: "e.g. Alex Morgan",
                 form_phone: "Phone Number",
-                form_msg: "Describe the Issue",
-                form_msg_ph: "Write down your phone model and its problem...",
-                form_submit: "Send Message",
-                form_success: "Your message has been received successfully.",
-                footer_copy: "&copy; 2024 All rights reserved for Mobile Tech Portfolio."
+                form_msg: "Device Model & Issue",
+                form_msg_ph: "e.g. iPhone 13 Pro — no power after liquid spill",
+                form_submit: "Send Repair Request",
+                form_or: "OR",
+                form_direct_call: "Call Technician Directly",
+                form_success: "Request received. We will contact you shortly.",
+                footer_copy: "&copy; 2025 RopyaFix — All rights reserved."
             },
             fa: {
-                page_title: "تعمیرات تخصصی موبایل | پورتفولیو",
-                nav_logo: "FixPro",
+                page_title: "روپیا فیکس | تعمیرات تخصصی موبایل",
+                brand_part1: "روپیا",
+                brand_part2: "فیکس",
                 nav_home: "خانه",
-                nav_skills: "مهارت‌ها",
+                nav_skills: "تخصص‌ها",
                 nav_services: "خدمات",
                 nav_products: "محصولات",
-                nav_portfolio: "نمونه کارها",
+                nav_portfolio: "نمونه‌کارها",
                 nav_contact: "تماس",
-                hero_h1_sub: "تکنسین حرفه‌ای",
+                hero_eyebrow: "آزمایشگاه تخصصی سخت‌افزار و میکروسولدری",
+                hero_h1_sub: "دقتِ در سطح میکرون",
                 hero_h1: "تعمیرات تخصصی موبایل",
-                hero_desc: "ارائه خدمات سریع، دقیق و با ضمانت برای رفع مشکلات سخت‌افزاری و نرم‌افزاری انواع برندهای گوشی هوشمند با استفاده از به‌روزترین تجهیزات.",
-                hero_btn_book: "درخواست تعمیر",
+                hero_desc: "عیب‌یابی اصولی، ترمیم بردهای پیچیده و تعویض قطعات اورجینال انواع گوشی‌های پرچم‌دار؛ سریع، شفاف و همراه با ضمانت کتبی عملکرد.",
+                hero_btn_book: "ثبت درخواست تعمیر",
                 hero_btn_work: "مشاهده نمونه‌کارها",
+                stat_1: "قطعات اورجینال",
+                stat_2: "تحویل فوری",
+                stat_3: "تعمیر موفق",
+                hero_badge_top: "ROPYAFIX LAB",
+                hero_badge_sub: "میکروسولدری و عیب‌یابی برد",
+                skills_kicker: "01 / EXPERTISE",
                 skills_title: "مهارت‌های فنی",
-                skills_desc: "تخصص در سطح پیشرفته برای تضمین بالاترین کیفیت تعمیرات.",
+                skills_desc: "ترکیب دانش عمیق الکترونیک با تجهیزات میکروسکوپی و ابزارهای استاندارد برای احیای دقیق دستگاه شما.",
                 skill_1_title: "میکروسولدری پیشرفته",
-                skill_1_desc: "تعمیرات دقیق روی برد، تعویض آی‌سی‌ها و ترمیم مسیرهای قطع شده با میکروسکوپ و تجهیزات لیزری.",
+                skill_1_desc: "تعمیرات دقیق روی برد، تعویض آی‌سی‌ها و ترمیم مسیرهای قطع‌شده زیر میکروسکوپ با تجهیزات استاندارد.",
                 skill_2_title: "عیب‌یابی سخت‌افزاری",
-                skill_2_desc: "تشخیص سریع و دقیق مشکلات پیچیده سخت‌افزاری شامل مدارهای شارژ، آنتن و پردازنده.",
-                skill_3_title: "مشکلات نرم‌افزاری",
-                skill_3_desc: "فلش، آنبریک، حذف قفل حساب کاربری، ریکاوری اطلاعات و آپدیت سیستم‌عامل با باکس‌های تخصصی.",
+                skill_2_desc: "تشخیص سریع و بدون خطای مشکلات پیچیده شامل مدارهای تغذیه، شارژ، آنتن‌دهی و پردازنده اصلی.",
+                skill_3_title: "تخصص نرم‌افزاری",
+                skill_3_desc: "فلش تخصصی، آنبریک، رفع خطاهای سیستم‌عامل، بازیابی اطلاعات و سرویس با باکس‌های حرفه‌ای.",
+                services_kicker: "02 / SERVICES",
                 services_title: "خدمات اصلی",
-                services_desc: "راه حل‌های جامع برای تمامی مشکلات تلفن همراه شما.",
+                services_desc: "راه‌حل‌های دقیق و استاندارد برای رایج‌ترین تا پیچیده‌ترین آسیب‌های گوشی هوشمند.",
                 srv_1_title: "تعویض ال‌سی‌دی",
-                srv_1_desc: "تعویض نمایشگرهای شکسته و آسیب‌دیده با قطعات اورجینال و گارانتی اصالت.",
+                srv_1_desc: "تعویض نمایشگرهای شکسته با قطعات اورجینال، چسب ضدآب فابریک و حفظ کیفیت رنگ.",
                 srv_2_title: "تعویض باتری",
-                srv_2_desc: "رفع مشکل تخلیه سریع شارژ و خاموشی با جایگزینی باتری‌های اصلی و تقویت‌شده.",
+                srv_2_desc: "رفع مشکل تخلیه سریع شارژ و خاموشی ناگهانی با باتری‌های اصلی و دارای تاریخ تولید جدید.",
                 srv_3_title: "سرویس آب‌خوردگی",
-                srv_3_desc: "شستشوی مدار با اولتراسونیک و احیای بردهای آسیب‌دیده بر اثر مایعات.",
+                srv_3_desc: "شستشوی التراسونیک، سولفات‌زدایی اصولی و احیای بردهای آسیب‌دیده بر اثر نفوذ مایعات.",
                 srv_4_title: "تعمیر برد اصلی",
-                srv_4_desc: "تعمیر مشکلات پیچیده مثل بیس‌باند، آی‌سی شارژ، مدار صوت و وای‌فای.",
+                srv_4_desc: "تعمیر تخصصی مدارهای بیس‌باند، آی‌سی شارژ، مدار صدا، وای‌فای و ریبال پردازنده.",
+                prod_kicker: "03 / CURATED STORE",
                 prod_title: "فروشگاه قطعات و دستگاه‌ها",
-                prod_desc: "خرید گوشی‌های ریفربیش شده (اورهال شده) با ضمانت، و لوازم جانبی اصلی.",
+                prod_desc: "گوشی‌های کارکرده تست‌شده در آزمایشگاه با مهلت تست و لوازم جانبی کاملاً اورجینال.",
                 prod_1_title: "گوشی‌های کارکرده تضمینی",
-                prod_1_desc: "دستگاه‌های تست شده با قطعات اورجینال به همراه مهلت تست.",
+                prod_1_desc: "دستگاه‌های کارشناسی‌شده از نظر سلامت برد و باتری به همراه فاکتور و مهلت تست.",
                 prod_2_title: "شارژر و کابل اورجینال",
-                prod_2_desc: "حفظ سلامت باتری با استفاده از تجهیزات شارژ استاندارد برندهای معتبر.",
+                prod_2_desc: "محافظت از آی‌سی شارژ و عمر باتری با آداپتورها و کابل‌های استاندارد و اصلی.",
                 prod_3_title: "گلس و قاب محافظ",
-                prod_3_desc: "بالاترین سطح مقاومت در برابر ضربه برای محافظت از سرمایه شما.",
-                port_title: "نمونه کارهای انجام شده",
-                port_desc: "گزارش تصویری از تعمیرات پیچیده و موفقیت‌آمیز.",
+                prod_3_desc: "محافظ‌های صفحه ضدضربه و قاب‌های استاندارد برای حفاظت حداکثری از نمایشگر و شاسی.",
+                prod_cta: "استعلام موجودی",
+                port_kicker: "04 / CASE STUDIES",
+                port_title: "نمونه‌کارهای انجام‌شده",
+                port_desc: "گزارش تصویری از تعمیرات حساس و موفقیت‌آمیز در آزمایشگاه روپیا فیکس.",
                 port_item1_title: "ترمیم متالیزه برد",
-                port_item1_desc: "تعمیر پایه‌های کنده‌شده پردازنده (CPU)",
+                port_item1_desc: "بازسازی پایه‌های کنده‌شده زیر پردازنده (CPU) با سیم‌کشی میکروسکوپی",
                 port_item2_title: "تعویض گلس فنی",
-                port_item2_desc: "حفظ ال‌سی‌دی فابریک، تنها با تعویض شیشه رویی",
+                port_item2_desc: "حفظ ال‌سی‌دی فابریک دستگاه تنها با تعویض لایه شیشه رویی با دستگاه لمینت",
                 port_item3_title: "احیای گوشی آب‌خورده",
-                port_item3_desc: "رفع اتصالی کامل مدار تغذیه بر اثر افتادن در آب",
-                contact_title: "ارتباط با من",
-                contact_desc: "برای مشاوره رایگان، استعلام قیمت یا رزرو نوبت تعمیر با من در تماس باشید.",
+                port_item3_desc: "رفع اتصالی کامل در ریل تغذیه اصلی و بازیابی کامل اطلاعات مشتری",
+                contact_kicker: "05 / CONTACT",
+                contact_title: "ارتباط و رزرو نوبت",
+                contact_desc: "برای مشاوره عیب‌یابی، استعلام حدود هزینه یا هماهنگی ارسال دستگاه در تماس باشید.",
                 contact_loc_title: "آدرس کارگاه",
-                contact_loc_desc: "تهران، خیابان جمهوری، پاساژ علاءالدین، طبقه...",
+                contact_loc_desc: "شاهین‌شهر، خیابان جمهوری، پاساژ علاءالدین",
                 contact_phone_title: "تلفن تماس",
                 contact_email_title: "ایمیل",
                 form_name: "نام و نام خانوادگی",
                 form_name_ph: "مثال: علی حسینی",
                 form_phone: "شماره تماس",
-                form_msg: "شرح مشکل دستگاه",
-                form_msg_ph: "مدل گوشی و مشکل آن را بنویسید...",
-                form_submit: "ارسال پیام",
-                form_success: "پیام شما با موفقیت دریافت شد.",
-                footer_copy: "&copy; ۲۰۲۴ تمامی حقوق برای پورتفولیو تکنسین موبایل محفوظ است."
+                form_msg: "مدل گوشی و شرح مشکل",
+                form_msg_ph: "مثال: آیفون ۱۳ پرو - مشکل خاموشی ناگهانی پس از آب‌خوردگی",
+                form_submit: "ارسال درخواست تعمیر",
+                form_or: "یا",
+                form_direct_call: "تماس مستقیم با تکنسین",
+                form_success: "درخواست شما ثبت شد. در کوتاه‌ترین زمان با شما تماس گرفته می‌شود.",
+                footer_copy: "&copy; ۲۰۲۵ روپیا فیکس — تمامی حقوق محفوظ است."
             }
         };
 
         let currentLang = 'fa';
 
         function toggleLanguage() {
-            // Switch language
             currentLang = currentLang === 'fa' ? 'en' : 'fa';
-            
-            // Set HTML attributes for direction and font switching
-            const htmlTag = document.documentElement;
-            htmlTag.lang = currentLang;
-            htmlTag.dir = currentLang === 'fa' ? 'rtl' : 'ltr';
+            const html = document.documentElement;
+            html.lang = currentLang;
+            html.dir = currentLang === 'fa' ? 'rtl' : 'ltr';
 
-            // Update button texts
-            document.getElementById('lang-btn-text').textContent = currentLang === 'fa' ? 'EN' : 'فا';
-            document.getElementById('lang-btn-text-mobile').textContent = currentLang === 'fa' ? 'Switch to English' : 'تغییر به فارسی';
+            const label = currentLang === 'fa' ? 'EN' : 'فا';
+            document.getElementById('lang-btn-text').textContent = label;
+            document.getElementById('lang-btn-text-sm').textContent = label;
 
-            // Update all text content based on data-i18n attribute
             document.querySelectorAll('[data-i18n]').forEach(el => {
                 const key = el.getAttribute('data-i18n');
                 if (dict[currentLang][key]) {
                     if (el.tagName === 'TITLE') {
                         document.title = dict[currentLang][key];
-                    } else if (el.innerHTML.includes('<') && !el.tagName.includes('BUTTON')) {
-                        // If it's a structural element containing child HTML we must be careful. 
-                        // Our HTML design maps data-i18n strictly to leaves/text-nodes where possible.
-                        el.innerHTML = dict[currentLang][key];
                     } else {
                         el.innerHTML = dict[currentLang][key];
                     }
                 }
             });
 
-            // Update placeholders
             document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
                 const key = el.getAttribute('data-i18n-placeholder');
                 if (dict[currentLang][key]) {
@@ -555,38 +949,77 @@
             });
         }
 
-        // Mobile Menu Toggle
+        // Mobile Drawer Logic
         function toggleMobileMenu() {
             const menu = document.getElementById('mobile-menu');
-            menu.classList.toggle('hidden');
+            const openIcon = document.getElementById('icon-open');
+            const closeIcon = document.getElementById('icon-close');
+            const isOpen = menu.classList.toggle('open');
+            openIcon.classList.toggle('hidden', isOpen);
+            closeIcon.classList.toggle('hidden', !isOpen);
         }
 
-        // Form Submit Handler (Static)
+        function closeMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.remove('open');
+            document.getElementById('icon-open').classList.remove('hidden');
+            document.getElementById('icon-close').classList.add('hidden');
+        }
+
+        // Navbar Scroll State & Top Progress Bar
+        const navbar = document.getElementById('navbar');
+        const progressBar = document.getElementById('scroll-progress');
+
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY;
+            navbar.classList.toggle('nav-scrolled', scrollTop > 24);
+
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+            progressBar.style.width = `${progress}%`;
+        }, { passive: true });
+
+        // Apple-style Scroll Reveal Observer
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+        // Subtle Cursor Spotlight on Cards (Desktop)
+        document.querySelectorAll('.spotlight-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+                card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+            });
+        });
+
+        // Static Form Handler (Ready to connect to Formspree / Web3Forms / WhatsApp)
         function handleFormSubmit(e) {
-            e.preventDefault(); // Prevents page reload
-            
+            e.preventDefault();
             const btn = e.target.querySelector('button[type="submit"]');
             const originalText = btn.innerHTML;
-            
-            // Simulate sending state
-            btn.innerHTML = currentLang === 'fa' ? 'در حال ارسال...' : 'Sending...';
+
+            btn.innerHTML = currentLang === 'fa' ? 'در حال ثبت...' : 'Submitting...';
             btn.disabled = true;
             btn.classList.add('opacity-70');
 
-            // Simulate API request delay
             setTimeout(() => {
                 e.target.reset();
                 btn.innerHTML = originalText;
                 btn.disabled = false;
                 btn.classList.remove('opacity-70');
-                
-                // Show success message
+
                 const status = document.getElementById('form-status');
                 status.classList.remove('hidden');
-                setTimeout(() => {
-                    status.classList.add('hidden');
-                }, 4000);
-            }, 1500);
+                setTimeout(() => status.classList.add('hidden'), 5000);
+            }, 900);
         }
     </script>
 </body>
