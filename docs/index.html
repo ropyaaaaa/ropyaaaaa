@@ -12,6 +12,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@200;300;400;500;600&family=Vazirmatn:wght@200;300;400;500;700;800&display=swap" rel="stylesheet">
+<!-- Client-side QR Code Generator -->
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -689,43 +691,73 @@
 
                         <!-- Right / Minimalist Luxury Form -->
                         <div class="lg:col-span-7">
-                            <form id="repair-form" onsubmit="handleFormSubmit(event)" class="space-y-7">
-                                <div>
-                                    <label class="block text-xs uppercase tracking-widest text-zinc-400 mb-1" data-i18n="form_name">نام و نام خانوادگی</label>
-                                    <input type="text" name="name" required class="luxe-input" data-i18n-placeholder="form_name_ph" placeholder="مثال: علی حسینی">
+                          <form id="repair-form" onsubmit="handleFormSubmit(event)" novalidate class="space-y-7">
+                            <div>
+                                <label for="input-name" class="block text-xs uppercase tracking-widest text-zinc-400 mb-1" data-i18n="form_name">نام و نام خانوادگی</label>
+                                <input id="input-name" type="text" name="name" required autocomplete="name" class="luxe-input" data-i18n-placeholder="form_name_ph" placeholder="مثال: علی حسینی">
+                                <p id="err-name" class="hidden text-xs text-rose-400 mt-2 font-light"></p>
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between items-center mb-1">
+                                    <label for="input-phone" class="block text-xs uppercase tracking-widest text-zinc-400" data-i18n="form_phone">شماره تماس (۱۱ رقم)</label>
+                                    <span id="phone-counter" dir="ltr" class="text-[11px] font-mono text-zinc-500">0 / 11</span>
+                                </div>
+                                <input
+                                    id="input-phone"
+                                    type="tel"
+                                    name="phone"
+                                    inputmode="numeric"
+                                    maxlength="11"
+                                    pattern="[0-9]{11}"
+                                    required
+                                    dir="ltr"
+                                    autocomplete="tel"
+                                    class="luxe-input text-start tracking-wider font-mono"
+                                    placeholder="09390000000"
+                                >
+                                <p id="err-phone" class="hidden text-xs text-rose-400 mt-2 font-light"></p>
+                            </div>
+
+                            <div>
+                                <label for="input-msg" class="block text-xs uppercase tracking-widest text-zinc-400 mb-1" data-i18n="form_msg">مدل گوشی و شرح مشکل</label>
+                                <textarea id="input-msg" name="message" required rows="3" class="luxe-input resize-none" data-i18n-placeholder="form_msg_ph" placeholder="مثال: آیفون ۱۳ پرو - مشکل خاموشی ناگهانی پس از آب‌خوردگی"></textarea>
+                                <p id="err-msg" class="hidden text-xs text-rose-400 mt-2 font-light"></p>
+                            </div>
+
+                            <div class="pt-3 space-y-4">
+                                <button type="submit" class="btn-copper w-full py-4 text-xs sm:text-sm uppercase tracking-widest rounded-[2px]" data-i18n="form_submit">
+                                    ارسال درخواست با پیامک (SMS)
+                                </button>
+
+                                <div class="flex items-center gap-4 text-xs text-zinc-600 uppercase">
+                                    <span class="h-px flex-grow bg-white/10"></span>
+                                    <span data-i18n="form_or">یا</span>
+                                    <span class="h-px flex-grow bg-white/10"></span>
                                 </div>
 
-                                <div>
-                                    <label class="block text-xs uppercase tracking-widest text-zinc-400 mb-1" data-i18n="form_phone">شماره تماس</label>
-                                    <input type="tel" name="phone" required dir="ltr" class="luxe-input text-start" placeholder="0939 000 0000">
-                                </div>
+                                <a href="tel:+989399496482" class="btn-outline-copper block w-full py-3.5 text-center text-xs uppercase tracking-widest rounded-[2px]" data-i18n="form_direct_call">
+                                    تماس مستقیم با تکنسین
+                                </a>
+                            </div>
 
-                                <div>
-                                    <label class="block text-xs uppercase tracking-widest text-zinc-400 mb-1" data-i18n="form_msg">مدل گوشی و شرح مشکل</label>
-                                    <textarea name="message" required rows="3" class="luxe-input resize-none" data-i18n-placeholder="form_msg_ph" placeholder="مثال: آیفون ۱۳ پرو - مشکل خاموشی ناگهانی پس از آب‌خوردگی"></textarea>
-                                </div>
+                            <!-- Status / Desktop Fallback Box -->
+                            <!-- Status / Desktop-to-Phone Handoff Box -->
+                            <div id="form-status-box" class="hidden border border-copper/40 bg-copper/[0.05] p-6 rounded-[2px] text-center space-y-5">
+                                <p id="form-status-text" class="text-copper text-xs sm:text-sm font-light leading-relaxed"></p>
 
-                                <div class="pt-3 space-y-4">
-                                    <button type="submit" class="btn-copper w-full py-4 text-xs sm:text-sm uppercase tracking-widest rounded-[2px]" data-i18n="form_submit">
-                                        ارسال درخواست تعمیر
-                                    </button>
+                                <!-- QR Code Container (Desktop Only) -->
+                                <div id="qr-handoff-wrapper" class="hidden flex-col items-center gap-4 pt-2">
+                                   <div id="sms-qr-code" class="bg-white p-3 rounded-[2px] w-52 h-52 flex items-center justify-center shadow-lg"></div>
+                                    <p id="qr-hint-text" class="text-[11px] text-zinc-400 font-light max-w-xs leading-relaxed"></p>
 
-                                    <div class="flex items-center gap-4 text-xs text-zinc-600 uppercase">
-                                        <span class="h-px flex-grow bg-white/10"></span>
-                                        <span data-i18n="form_or">یا</span>
-                                        <span class="h-px flex-grow bg-white/10"></span>
+                                    <div class="flex flex-col sm:flex-row items-center justify-center gap-3 w-full pt-1">
+                                        <a id="desktop-sms-link" href="#" class="btn-copper w-full sm:w-auto px-5 py-2.5 text-xs rounded-[2px]"></a>
+                                        <button id="copy-sms-btn" type="button" class="btn-outline-copper w-full sm:w-auto px-5 py-2.5 text-xs rounded-[2px]"></button>
                                     </div>
-
-                                    <!-- Direct Call / Messaging Ghost Action (Matching Reference Secondary Buttons) -->
-                                    <a href="tel:+989399496482" class="btn-outline-copper block w-full py-3.5 text-center text-xs uppercase tracking-widest rounded-[2px]" data-i18n="form_direct_call">
-                                        تماس مستقیم با تکنسین
-                                    </a>
                                 </div>
-
-                                <p id="form-status" class="hidden text-copper text-center text-sm pt-2 font-light" data-i18n="form_success">
-                                    درخواست شما ثبت شد. در کوتاه‌ترین زمان با شما تماس گرفته می‌شود.
-                                </p>
-                            </form>
+                            </div>
+                          </form>
                         </div>
 
                     </div>
@@ -756,6 +788,33 @@
             </div>
         </div>
     </footer>
+
+    <!-- Mobile Handoff Modal (Shown when opened via Desktop QR Code) -->
+<div id="sms-handoff-modal" class="hidden fixed inset-0 z-[70] bg-obsidian-950/95 backdrop-blur-xl flex items-center justify-center p-5">
+    <div class="luxe-card max-w-md w-full p-7 sm:p-8 rounded-[2px] space-y-6 text-center">
+        <div class="w-12 h-12 mx-auto border border-copper/40 flex items-center justify-center text-copper">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
+            </svg>
+        </div>
+
+        <div class="space-y-2">
+            <h3 id="handoff-title" class="text-xl font-bold text-white">پیامک شما آماده ارسال است</h3>
+            <p id="handoff-desc" class="text-xs sm:text-sm text-zinc-400 font-light">برای ورود به برنامه پیامک گوشی و ارسال درخواست، دکمه زیر را لمس کنید:</p>
+        </div>
+
+        <pre id="handoff-preview" class="text-start text-xs sm:text-sm text-zinc-200 bg-obsidian-950/80 border border-white/10 p-4 rounded-[2px] whitespace-pre-wrap font-fa leading-relaxed"></pre>
+
+        <div class="space-y-3 pt-1">
+            <a id="handoff-open-sms" href="#" class="btn-copper block w-full py-4 text-sm rounded-[2px]">
+                باز کردن پیامک و ارسال
+            </a>
+            <button id="handoff-close-btn" type="button" class="btn-outline-copper w-full py-3 text-xs rounded-[2px]">
+                بستن و مشاهده سایت
+            </button>
+        </div>
+    </div>
+</div>
 
     <!-- Scripts: i18n, Scroll Reveal, Navbar & Pointer Spotlight -->
     <script>
@@ -1001,26 +1060,269 @@
         });
 
         // Static Form Handler (Ready to connect to Formspree / Web3Forms / WhatsApp)
-        function handleFormSubmit(e) {
-            e.preventDefault();
-            const btn = e.target.querySelector('button[type="submit"]');
-            const originalText = btn.innerHTML;
+        // شماره گیرنده پیامک (شماره خودتان)
+const SHOP_SMS_NUMBER = '+989399496482';
 
-            btn.innerHTML = currentLang === 'fa' ? 'در حال ثبت...' : 'Submitting...';
-            btn.disabled = true;
-            btn.classList.add('opacity-70');
+// تبدیل اعداد فارسی و عربی به انگلیسی
+function normalizeDigits(value) {
+    return value
+        .replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d))
+        .replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+}
 
-            setTimeout(() => {
-                e.target.reset();
-                btn.innerHTML = originalText;
-                btn.disabled = false;
-                btn.classList.remove('opacity-70');
+// تشخیص موبایل و تشخیص iOS برای فرمت صحیح لینک SMS
+function getDeviceInfo() {
+    const ua = navigator.userAgent || '';
+    const isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.maxTouchPoints > 1 && /Macintosh/i.test(ua));
+    const isMobile = isIOS || /Android|webOS|BlackBerry|IEMobile|Opera Mini/i.test(ua);
+    return { isMobile, isIOS };
+}
 
-                const status = document.getElementById('form-status');
-                status.classList.remove('hidden');
-                setTimeout(() => status.classList.add('hidden'), 5000);
-            }, 900);
+// کنترل لحظه‌ای فیلد شماره تماس: فقط عدد و حداکثر ۱۱ رقم
+const phoneInput = document.getElementById('input-phone');
+const phoneCounter = document.getElementById('phone-counter');
+
+phoneInput.addEventListener('input', () => {
+    const cleaned = normalizeDigits(phoneInput.value).replace(/\D/g, '').slice(0, 11);
+    phoneInput.value = cleaned;
+
+    phoneCounter.textContent = `${cleaned.length} / 11`;
+    phoneCounter.classList.toggle('text-copper', cleaned.length === 11);
+    phoneCounter.classList.toggle('text-zinc-500', cleaned.length !== 11);
+
+    if (cleaned.length === 11) {
+        document.getElementById('err-phone').classList.add('hidden');
+    }
+});
+
+let lastPreparedSms = '';
+
+function showFieldError(id, msg) {
+    const el = document.getElementById(id);
+    if (msg) {
+        el.textContent = msg;
+        el.classList.remove('hidden');
+    } else {
+        el.textContent = '';
+        el.classList.add('hidden');
+    }
+}
+
+
+// آدرس اصلی سایت شما روی GitHub Pages (برای زمانی که فایل را لوکال روی کامپیوتر تست می‌کنید)
+const LIVE_SITE_URL = 'https://ropyaaaaa.github.io/ropyaaaaa/';
+
+function buildSmsUrl(number, body, isIOS) {
+    const separator = isIOS ? '&' : '?';
+    return `sms:${number}${separator}body=${encodeURIComponent(body)}`;
+}
+
+// ساخت لینک HTTPS برای قرارگیری داخل QR Code (۱۰۰٪ سازگار با شیائومی، سامسونگ و آیفون)
+function buildHandoffUrl(name, phone, message, lang) {
+    const isLiveHttp =
+        window.location.protocol.startsWith('http') &&
+        !['localhost', '127.0.0.1', ''].includes(window.location.hostname);
+
+    const base = isLiveHttp
+        ? `${window.location.origin}${window.location.pathname}`
+        : LIVE_SITE_URL;
+
+    const url = new URL(base);
+    url.searchParams.set('s', '1');
+    url.searchParams.set('n', name);
+    url.searchParams.set('p', phone);
+    url.searchParams.set('m', message);
+    if (lang === 'en') url.searchParams.set('l', 'en');
+    return url.toString();
+}
+
+// رندر QR Code برای لینک HTTPS (خالص ASCII و با تراکم پایین L برای اسکن فوری)
+function renderUrlQrCode(container, targetUrl) {
+    if (typeof qrcode === 'undefined') return false;
+    if (targetUrl.length > 900) return false;
+
+    try {
+        const qr = qrcode(0, 'L');
+        qr.addData(targetUrl, 'Byte');
+        qr.make();
+
+        container.innerHTML = qr.createSvgTag(4, 2);
+        const svg = container.querySelector('svg');
+        if (svg) {
+            svg.style.width = '100%';
+            svg.style.height = '100%';
+            svg.style.display = 'block';
         }
+        return true;
+    } catch {
+        return false;
+    }
+}
+
+function handleFormSubmit(e) {
+    e.preventDefault();
+
+    const name = document.getElementById('input-name').value.trim();
+    const phone = normalizeDigits(phoneInput.value).replace(/\D/g, '');
+    const message = document.getElementById('input-msg').value.trim();
+
+    const isFa = currentLang === 'fa';
+    let hasError = false;
+
+    if (name.length < 2) {
+        showFieldError('err-name', isFa ? 'لطفاً نام و نام خانوادگی خود را وارد کنید.' : 'Please enter your full name.');
+        hasError = true;
+    } else {
+        showFieldError('err-name', '');
+    }
+
+    if (!/^\d{11}$/.test(phone)) {
+        showFieldError('err-phone', isFa ? 'شماره تماس باید فقط شامل عدد و دقیقاً ۱۱ رقم باشد (مثال: 09391234567).' : 'Phone number must be strictly 11 numeric digits.');
+        hasError = true;
+    } else {
+        showFieldError('err-phone', '');
+    }
+
+    if (message.length < 4) {
+        showFieldError('err-msg', isFa ? 'لطفاً مدل گوشی و شرح مشکل را بنویسید.' : 'Please describe your device model and issue.');
+        hasError = true;
+    } else {
+        showFieldError('err-msg', '');
+    }
+
+    if (hasError) return;
+
+    const smsBody = isFa
+        ? `نام: ${name} \nمشکل: ${message}`
+        : `Name: ${name} \nIssue: ${message}`;
+
+    lastPreparedSms = smsBody;
+
+    const statusBox = document.getElementById('form-status-box');
+    const statusText = document.getElementById('form-status-text');
+    const qrWrapper = document.getElementById('qr-handoff-wrapper');
+    const qrContainer = document.getElementById('sms-qr-code');
+    const qrHint = document.getElementById('qr-hint-text');
+    const desktopSmsLink = document.getElementById('desktop-sms-link');
+    const copyBtn = document.getElementById('copy-sms-btn');
+
+    const { isMobile, isIOS } = getDeviceInfo();
+    const smsUrl = buildSmsUrl(SHOP_SMS_NUMBER, smsBody, isIOS);
+
+    statusBox.classList.remove('hidden');
+
+    if (isMobile) {
+        qrWrapper.classList.add('hidden');
+        qrWrapper.classList.remove('flex');
+        statusText.textContent = isFa
+            ? 'در حال باز کردن اپلیکیشن پیامک گوشی شما... لطفاً دکمه ارسال را بزنید.'
+            : 'Opening your SMS app... Please tap Send.';
+        window.location.href = smsUrl;
+    } else {
+        const handoffUrl = buildHandoffUrl(name, phone, message, currentLang);
+        const qrRendered = renderUrlQrCode(qrContainer, handoffUrl);
+
+        statusText.textContent = isFa
+            ? 'برای انتقال پیامک به گوشی خود، کد زیر را اسکن و لینک را باز کنید:'
+            : 'Scan the QR code below and open the link on your phone to send the SMS:';
+
+        qrContainer.classList.toggle('hidden', !qrRendered);
+        qrHint.textContent = qrRendered
+            ? (isFa
+                ? 'پس از باز شدن لینک روی گوشی، صفحه پیامک با شماره و متن آماده باز می‌شود.'
+                : 'Opening the link on your phone launches your Messages app with everything pre-filled.')
+            : (isFa
+                ? 'متن درخواست طولانی است؛ می‌توانید آن را کپی کرده یا از پیامک سیستم ارسال کنید.'
+                : 'Message is too long for QR; copy it or use your desktop SMS app.');
+
+        desktopSmsLink.href = `sms:${SHOP_SMS_NUMBER}?body=${encodeURIComponent(smsBody)}`;
+        desktopSmsLink.textContent = isFa ? 'باز کردن در پیامک کامپیوتر (Phone Link)' : 'Open Desktop SMS App';
+        copyBtn.textContent = isFa ? 'کپی متن پیامک' : 'Copy SMS Text';
+
+        qrWrapper.classList.remove('hidden');
+        qrWrapper.classList.add('flex');
+    }
+}
+
+// بررسی باز شدن صفحه روی موبایل از طریق اسکن QR Code دسکتاپ
+(function handleIncomingQrSms() {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('s') !== '1') return;
+
+    const name = (params.get('n') || '').trim();
+    const phone = normalizeDigits(params.get('p') || '').replace(/\D/g, '');
+    const message = (params.get('m') || '').trim();
+    const isEn = params.get('l') === 'en';
+
+    if (!name || !message) return;
+
+    const smsBody = isEn
+        ? `Name: ${name}\nPhone: ${phone}\nIssue: ${message}`
+        : `نام: ${name}\nشماره: ${phone}\nمشکل: ${message}`;
+
+    const { isIOS } = getDeviceInfo();
+    const smsUrl = buildSmsUrl(SHOP_SMS_NUMBER, smsBody, isIOS);
+
+    const modal = document.getElementById('sms-handoff-modal');
+    const titleEl = document.getElementById('handoff-title');
+    const descEl = document.getElementById('handoff-desc');
+    const previewEl = document.getElementById('handoff-preview');
+    const openBtn = document.getElementById('handoff-open-sms');
+    const closeBtn = document.getElementById('handoff-close-btn');
+
+    if (isEn) {
+        titleEl.textContent = 'Your SMS Is Ready';
+        descEl.textContent = 'Tap below to open your Messages app and send your repair request:';
+        openBtn.textContent = 'Open SMS & Send';
+        closeBtn.textContent = 'Close & View Site';
+    }
+
+    // استفاده از textContent برای امنیت کامل (جلوگیری از XSS)
+    previewEl.textContent = smsBody;
+    openBtn.href = smsUrl;
+    modal.classList.remove('hidden');
+
+    closeBtn.addEventListener('click', () => {
+        modal.classList.add('hidden');
+        window.history.replaceState({}, document.title, window.location.pathname);
+    });
+
+    // تلاش برای باز کردن خودکار اپلیکیشن پیامک (در صورت اجازه مرورگر گوشی)
+    setTimeout(() => {
+        window.location.href = smsUrl;
+    }, 350);
+})();
+ 
+document.getElementById('copy-sms-btn').addEventListener('click', async () => {
+    if (!lastPreparedSms) return;
+    const isFa = currentLang === 'fa';
+    const btn = document.getElementById('copy-sms-btn');
+    try {
+        await navigator.clipboard.writeText(lastPreparedSms);
+        btn.textContent = isFa ? 'کپی شد ✓' : 'Copied ✓';
+        setTimeout(() => {
+            btn.textContent = isFa ? 'کپی متن پیامک' : 'Copy SMS Text';
+        }, 2500);
+    } catch {
+        btn.textContent = isFa ? 'کپی ناموفق بود' : 'Copy failed';
+    }
+});
+ 
+// // دکمه کپی متن در نسخه دسکتاپ
+// document.getElementById('copy-sms-btn').addEventListener('click', async () => {
+//     if (!lastPreparedSms) return;
+//     const isFa = currentLang === 'fa';
+//     const btn = document.getElementById('copy-sms-btn');
+//     try {
+//         await navigator.clipboard.writeText(lastPreparedSms);
+//         btn.textContent = isFa ? 'کپی شد ✓' : 'Copied ✓';
+//         setTimeout(() => {
+//             btn.textContent = isFa ? 'کپی متن پیامک' : 'Copy SMS Text';
+//         }, 2500);
+//     } catch {
+//         btn.textContent = isFa ? 'کپی ناموفق بود' : 'Copy failed';
+//     }
+// });
     </script>
 </body>
 </html>
